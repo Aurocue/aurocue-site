@@ -5,7 +5,7 @@ export const site = {
   org: "https://github.com/aurocue",
   title: "Aurocue — 本地优先的 AI 音乐库｜AI 电台、AI 整理、问 AI",
   description:
-    "Aurocue 是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，支持 24bit、百度网盘与本地无损文件。音频不上传，模型可跑在本机。macOS 下载现已提供；Windows Beta 构建准备中。",
+    "Aurocue 是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，支持百度网盘、本地无损文件与第三方音源。音频不上传，模型可跑在本机。macOS 下载现已提供；Windows Beta 构建准备中。",
   tagline: "把音乐库交给 AI，音乐留在本机",
   version: "0.1.0",
 };
@@ -14,7 +14,7 @@ export const hero = {
   eyebrow: "AUROCUE · 本地优先的 AI 音乐库",
   headline: "把音乐库交给 AI，音乐留在本机",
   subhead:
-    "桌面音乐库 + AI 助手。整理标签、发现新歌、生成电台和歌单；支持 24bit、百度网盘与本地文件。音频不上传，AI 可以只跑在这台电脑上。",
+    "桌面音乐库 + AI 助手。整理标签、发现新歌、生成电台和歌单；支持百度网盘、本地文件与第三方音源。音频不上传，AI 可以只跑在这台电脑上。",
   note: "v0.1.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta（准备中）· macOS 安装包未签名，首次安装需手动放行",
 };
 
@@ -68,7 +68,7 @@ export const deepDives = [
       "告诉它「周五晚上，雨，写代码」，它会给出台名、开场白、曲目和每首歌的串词。默认用本机 Kokoro TTS 播报，也可以切 Azure / ElevenLabs；一档播完自动续下一批，不重复已经播过的歌。",
     points: ["台名、开场白、串词一起生成", "本地 TTS，声音不离开电脑", "自动续批，不重复已播"],
     image: "aurocue-ai-radio.webp",
-    alt: "Aurocue AI 电台页面，显示「深夜私语」节目、AI 导播串词和接下来的节目单",
+    alt: "Aurocue AI 电台页面，显示「雨夜代码间」节目、AI 导播串词和接下来的节目单",
     caption: "AI 电台：台名、导播、串词和节目单",
   },
   {
@@ -79,7 +79,7 @@ export const deepDives = [
       "面板停在右侧，不挡列表。把歌拖进去，问歌词、编曲、背景或相似推荐；也可以直接说「播放最常听的 10 首」「下载班得瑞」「播放爵士电台」。它只回答音乐相关话题，越界会拒绝。",
     points: ["拖歌进面板，切歌不丢上下文", "能读曲库、控制播放和下载", "音乐之外的问题会拒绝"],
     image: "aurocue-ask-ai.webp",
-    alt: "Aurocue 问 AI 面板与音乐库并排，显示用户提问「用一句话介绍《枫》」和歌词解读回答",
+    alt: "Aurocue 问 AI 面板与 AI 整理页并排，显示用户提问「用一句话介绍《枫》」和回答",
     caption: "问 AI：面板并排，直接问歌词和背景",
   },
   {
@@ -110,7 +110,6 @@ export const privacy = {
 export const sources = [
   ["本地文件", "自动扫描、标签识别、离线播放、歌词", "支持 FLAC、MP3、M4A、AAC、WAV、AIFF；DSD/APE 等按转码能力"],
   ["百度网盘", "内置浏览器授权、目录导入、同步、下载、在线播放", "依赖百度网页版；改版可能失效；不读取/保存 Cookie"],
-  ["24bit", "搜索、榜单、详情、下载、播放", "第三方站点，非官方合作；有每日额度；接口可能变"],
   ["Radio Browser", "全球直播电台、按曲风/国家筛选、收藏", "只代理播放，不录制、不下载、不回放"],
   ["Apple Music / 网易云 / ListenBrainz", "展示排名，本地有歌才可播", "只展示排名；版权归来源"],
   ["网易云", "扫码登录，同步「我喜欢的音乐」元数据", "只同步歌名/歌手/封面；不下载网易云音频"],
@@ -194,7 +193,7 @@ export const faqs = [
   },
   {
     q: "支持哪些音源？",
-    a: "本地文件、百度网盘、24bit、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。第三方源不是官方合作，请遵守各自条款。",
+    a: "本地文件、百度网盘、第三方无损音源、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。第三方源不是官方合作，请遵守各自条款。",
   },
   {
     q: "能下载音乐吗？",
@@ -216,7 +215,7 @@ export const faqs = [
 
 export const facts = [
   "Aurocue 是本地优先的桌面 AI 音乐库，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta；0.1.0 暂未提供安装包）。",
-  "支持本地文件、百度网盘、24bit、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。",
+  "支持本地文件、百度网盘、第三方无损音源、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。",
   "AI 电台能按一句话场景生成台名、开场白、串词和曲目，默认用本机 Kokoro TTS 播报，并自动续批。",
   "问 AI 只回答音乐相关问题，能读取曲库、解释歌词、找相似歌，并直接控制播放。",
   "AI 整理使用本机 Unsloth / Qwen4 补全歌手、专辑、曲风、年代和介绍，确认后才写回标签。",
