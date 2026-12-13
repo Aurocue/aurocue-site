@@ -33,7 +33,6 @@ export const GET: APIRoute = () => {
     lines.push(`### ${item.q}`, "", item.a, "");
   });
   lines.push("## 页面索引", "");
-  lines.push("- [首页 HTML](https://aurocue.github.io/aurocue-site/)");
   lines.push("- [首页 Markdown](https://aurocue.github.io/aurocue-site/index.md)：完整产品介绍");
   lines.push("- [更新记录 Markdown](https://aurocue.github.io/aurocue-site/updates.md)：版本与截图说明");
   lines.push("- [GitHub 组织](https://github.com/aurocue)");
