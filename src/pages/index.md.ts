@@ -1,0 +1,84 @@
+import type { APIRoute } from "astro";
+import {
+  site,
+  hero,
+  features,
+  deepDives,
+  privacy,
+  sources,
+  comparison,
+  downloads,
+  updates,
+  faqs,
+  facts,
+} from "../data/site";
+
+export const GET: APIRoute = () => {
+  const lines: string[] = [];
+  lines.push("# Aurocue", "");
+  lines.push(`> ${site.tagline}。本地优先的 AI 音乐库，面向 macOS 与 Windows。`, "");
+  lines.push("> 完整文档索引请参见 [llms.txt](/aurocue-site/llms.txt)", "");
+  lines.push("## Aurocue 是什么", "");
+  lines.push(hero.subhead, "");
+  lines.push("## 产品事实", "");
+  facts.forEach((fact) => lines.push(`- ${fact}`));
+  lines.push("");
+  lines.push("## AI 能力", "");
+  features.forEach((item) => {
+    lines.push(`### ${item.title}`, "", item.blurb, "", item.detail, "");
+  });
+  deepDives.forEach((item) => {
+    lines.push(`### ${item.title}`, "", item.body, "");
+    item.points.forEach((point) => lines.push(`- ${point}`));
+    lines.push("");
+  });
+  lines.push("## 本地优先与隐私", "");
+  lines.push(privacy.body, "");
+  privacy.points.forEach((point) => lines.push(`- ${point}`));
+  lines.push("");
+  lines.push("## 支持的音乐来源", "");
+  lines.push("| 来源 | 能做什么 | 边界 |", "|---|---|---|");
+  sources.forEach(([name, what, limit]) => lines.push(`| ${name} | ${what} | ${limit} |`));
+  lines.push("");
+  lines.push("## 和普通播放器有什么不同", "");
+  lines.push("| 维度 | 普通本地播放器 | 在线流媒体 | Aurocue |", "|---|---|---|---|");
+  comparison.forEach(([dim, local, stream, ours]) =>
+    lines.push(`| ${dim} | ${local} | ${stream} | ${ours} |`),
+  );
+  lines.push("");
+  lines.push("## 下载与安装", "");
+  lines.push(`当前版本：v${downloads.version}`, "");
+  lines.push(`- [所有版本](${downloads.allUrl})`);
+  lines.push(`- [SHA256SUMS](${downloads.checksumUrl})`);
+  lines.push(`- macOS：${downloads.macosRequirements}。文件：\`${downloads.macosFile}\``);
+  lines.push(`- Windows：${downloads.windowsRequirements}。0.1.0 暂未提供安装包，后续在 Releases 发布。`);
+  lines.push("");
+  lines.push("macOS 首次安装：", "");
+  downloads.macosSteps.forEach((step, index) => lines.push(`${index + 1}. ${step}`));
+  lines.push("");
+  lines.push("## 最近更新", "");
+  updates.forEach((item) => {
+    lines.push(`### v${item.version} · ${item.title}`, "", item.date, "", item.summary, "");
+  });
+  lines.push("## 常见问题", "");
+  faqs.forEach((item) => lines.push(`### ${item.q}`, "", item.a, ""));
+  lines.push("## 链接", "");
+  lines.push(`- [官网](${site.url})`);
+  lines.push(`- [GitHub 组织](${site.org})`);
+  lines.push(`- [官网仓库](${site.repo})`);
+  lines.push(`- [llms.txt](${site.url}llms.txt)`);
+  lines.push(`- [首页 Markdown](${site.url}index.md)`);
+  lines.push(`- [更新记录 Markdown](${site.url}updates.md)`);
+  lines.push("");
+  lines.push(
+    "> 应用源代码私有；公开仓库只包含官网、下载产物和说明文档。Aurocue 不托管音频，第三方音源、榜单、歌词和电台数据归各自权利人所有。",
+    "",
+  );
+
+  return new Response(lines.join("\n"), {
+    headers: {
+      "Content-Type": "text/markdown; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
+    },
+  });
+};

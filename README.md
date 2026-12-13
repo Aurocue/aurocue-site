@@ -1,0 +1,43 @@
+# Aurocue
+
+本地优先的 AI 音乐库，面向 macOS 与 Windows。
+
+[官网](https://aurocue.github.io/aurocue-site/) · [下载](https://aurocue.github.io/aurocue-site/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
+
+![Aurocue AI 电台](public/screenshots/aurocue-ai-radio.webp)
+
+## 这个仓库是什么
+
+本仓库只包含 Aurocue 官网、下载产物和公开说明，**不包含应用源代码**。应用源代码私有。
+
+- 官网源码（Astro 静态站）
+- Release 安装包与校验值
+- 安装、MCP、FAQ 文档
+
+## AI 能力
+
+- **AI 电台**：一句话生成台名、开场白、串词和曲目，本地 TTS 播报，自动续批。
+- **问 AI**：只聊音乐的侧边助手，能读曲库、解释歌词、找相似歌，并直接控制播放。
+- **AI 整理**：本机 Qwen4 补全歌手、专辑、曲风、年代和介绍，确认后写回标签。
+- **AI 歌单**：一句话生成清单，库内匹配；缺失曲目进「待寻找」，下载后自动关联。
+- **品味引擎**：从播放、收藏、下载学习口味，在熟悉里掺新歌。
+- **MCP 控制**：本机 AI 客户端可以点歌、切页、调音量、生成电台和截图。
+
+## 平台
+
+- macOS 11+（Apple Silicon）；安装包未签名、未公证。
+- Windows 10/11 64 位（Beta）；0.1.0 暂未提供安装包，后续在 Releases 发布。部分依赖网页登录的功能尚未实机完整验证。
+
+## 本地开发
+
+```bash
+bun install
+bun run dev
+bun run build
+```
+
+站点使用 Astro，构建产物在 `dist/`，通过 GitHub Actions 发布到 GitHub Pages。
+
+## 许可
+
+应用源代码私有；本仓库中的官网内容与发布产物归 Aurocue 所有，未经许可不得再分发。第三方商标与数据归各自权利人所有。

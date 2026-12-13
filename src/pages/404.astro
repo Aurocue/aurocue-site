@@ -1,0 +1,35 @@
+---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>页面不存在 — Aurocue</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="shell" style="min-height: 80vh; display: grid; place-content: center; gap: 18px; padding: 60px 0;">
+      <a class="brand" href={`${base}`} aria-label="Aurocue 首页">
+        <Logo />
+        <span>
+          <span class="brand-word">AUROCUE</span>
+          <span class="brand-sub">Local-first AI music library</span>
+        </span>
+      </a>
+      <p class="kicker" style="margin: 0;">404</p>
+      <h1 style="margin: 0; font-family: var(--serif); font-size: clamp(34px, 7vw, 64px);">这个页面不存在</h1>
+      <p style="margin: 0; color: var(--muted);">链接可能已经更新。回到首页，或直接看下载与常见问题。</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <a class="btn btn-primary" href={`${base}`}>回到首页</a>
+        <a class="btn btn-ghost" href={`${base}#download`}>下载</a>
+      </div>
+    </main>
+  </body>
+</html>

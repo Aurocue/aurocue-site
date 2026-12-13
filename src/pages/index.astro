@@ -1,0 +1,284 @@
+---
+import Base from "../layouts/Base.astro";
+import {
+  site,
+  hero,
+  features,
+  deepDives,
+  privacy,
+  sources,
+  comparison,
+  downloads,
+  updates,
+  faqs,
+} from "../data/site";
+
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
+const asset = (path: string) => `${base}${path}`;
+---
+
+<Base>
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i>{hero.eyebrow}</span>
+        <h1>
+          Aurocue
+          <span>把音乐库交给 AI，<br />音乐留在本机</span>
+        </h1>
+        <p class="hero-sub">{hero.subhead}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={`${base}#download`}>下载 macOS 版</a>
+          <a class="btn btn-ghost" href={`${base}#download`}>Windows Beta</a>
+          <a class="btn btn-ghost" href={site.repo} target="_blank" rel="noopener">在 GitHub 查看</a>
+        </div>
+        <p class="hero-note">{hero.note}</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="shot-frame">
+          <div class="shot-bar"><i></i><i></i><i></i><span>aurocue · ai radio</span></div>
+          <img
+            src={asset("screenshots/aurocue-ai-radio.webp")}
+            alt="Aurocue AI 电台页面，显示「深夜私语」节目、AI 导播串词和接下来的节目单"
+            width="2000"
+            height="1278"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero-badge"><i></i>AI 导播 · 本地 TTS</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="ai">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">AI CAPABILITIES</span>
+          <h2>六个 AI 能力，覆盖整理、发现和播放</h2>
+        </div>
+        <p>
+          不是外挂一个聊天框。AI 读得到你的曲库、播放记录和标签，也能直接操作播放器；音频不上传。
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        {features.map((item, index) => (
+          <article class="feature-card">
+            <span class="feature-num">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{item.title}</h3>
+            <p>{item.blurb}</p>
+            <small>{item.detail}</small>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="shots">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">REAL UI</span>
+          <h2>真实界面，不是概念图</h2>
+        </div>
+        <p>
+          截图来自应用本身。桌面端深色界面，信息密度高，长时间听歌不刺眼。
+        </p>
+      </div>
+
+      {deepDives.map((item, index) => (
+        <article class:list={["deep", index % 2 === 1 && "reverse"]}>
+          <div class="deep-copy">
+            <span class="kicker">{item.kicker}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <ul class="deep-list">
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </div>
+          <div class="deep-shot">
+            <div class="shot-frame">
+              <div class="shot-bar"><i></i><i></i><i></i><span>aurocue · {item.id}</span></div>
+              <img
+                src={asset(`screenshots/${item.image}`)}
+                alt={item.alt}
+                width="2000"
+                height="1278"
+                loading="lazy"
+              />
+            </div>
+            <div class="caption">{item.caption}</div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="shell">
+      <div class="privacy-panel">
+        <div>
+          <span class="kicker">LOCAL FIRST</span>
+          <h2>{privacy.title}</h2>
+          <p>{privacy.body}</p>
+          <div class="flow">
+            <span>音乐文件（本机 / 网盘）</span>
+            <span>↓</span>
+            <span><b>本机 SQLite 曲库</b> ← 播放、收藏、下载记录</span>
+            <span>↓</span>
+            <span>歌名 / 歌手 / 专辑 / 文件名 / 歌词片段</span>
+            <span>↓</span>
+            <span><b>本机 Unsloth + Qwen4</b>（默认）</span>
+            <span>或你配置的 OpenAI 兼容服务（可选）</span>
+          </div>
+        </div>
+        <div class="privacy-list">
+          {privacy.points.map((point, index) => (
+            <div class="privacy-item">
+              <b>{String(index + 1).padStart(2, "0")}</b>
+              {point}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">SOURCES</span>
+          <h2>本地、网盘和第三方音源，放在一个库里</h2>
+        </div>
+        <p>
+          第三方源不是官方合作；请遵守来源服务条款和当地版权法规。Aurocue 不托管音频。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>来源</th><th>能做什么</th><th>边界</th></tr>
+          </thead>
+          <tbody>
+            {sources.map(([name, what, limit]) => (
+              <tr><td>{name}</td><td>{what}</td><td>{limit}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">WHY AUROCUE</span>
+          <h2>和普通播放器有什么不同</h2>
+        </div>
+        <p>
+          普通播放器管理文件，在线流媒体提供曲库；Aurocue 管你已有的文件，再让 AI 参与整理、发现和播放。
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>普通本地播放器</th><th>在线流媒体</th><th>Aurocue</th></tr>
+          </thead>
+          <tbody>
+            {comparison.map(([dim, local, stream, ours]) => (
+              <tr><td>{dim}</td><td>{local}</td><td>{stream}</td><td class="acid">{ours}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="download">
+    <div class="shell download">
+      <div class="download-copy">
+        <span class="kicker">DOWNLOAD</span>
+        <h2>下载 Aurocue</h2>
+        <p>
+          当前版本 v{downloads.version}。macOS 为 Apple Silicon 构建；Windows 为 Beta。安装包未签名，下载区已写明首次安装的处理方式。
+        </p>
+        <div class="download-meta">
+          <span>版本 {downloads.version}</span>
+          <a href={downloads.allUrl} target="_blank" rel="noopener">所有版本 →</a>
+          <a href={downloads.checksumUrl} target="_blank" rel="noopener">SHA256SUMS →</a>
+        </div>
+      </div>
+
+      <div class="download-cards">
+        <article class="download-card">
+          <header><h3>macOS</h3><span class="tag">Apple Silicon</span></header>
+          <p>{downloads.macosRequirements}</p>
+          <span class="file">{downloads.macosFile}</span>
+          <a class="btn btn-primary" href={downloads.macosUrl} target="_blank" rel="noopener">{downloads.macosLabel}</a>
+          <div class="install">
+            <strong>首次安装提示：</strong>如果系统提示“已损坏，无法打开”，不是文件损坏，是未签名安装包的隔离标记。执行
+            <code>sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app</code>
+            后重新打开。
+          </div>
+          <p class="note">命令只需首次执行一次。下载后建议校验 SHA256。</p>
+        </article>
+
+        <article class="download-card">
+          <header><h3>Windows</h3><span class="tag">Beta</span></header>
+          <p>{downloads.windowsRequirements}</p>
+          <span class="file">{downloads.windowsFile}</span>
+          <a class="btn btn-ghost" href={downloads.windowsUrl} target="_blank" rel="noopener">{downloads.windowsLabel}</a>
+          <p class="note">0.1.0 暂未提供 Windows 安装包；后续在 Releases 发布。百度网盘等依赖网页登录的功能尚未在 Windows 实机完整验证。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="updates">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">CHANGELOG</span>
+          <h2>最近更新</h2>
+        </div>
+        <p>每次发版用 MCP 截图，连同版本说明一起更新到这里和 GitHub Release。</p>
+      </div>
+
+      <div class="update-card">
+        <img src={asset(`screenshots/${updates[0].image}`)} alt="Aurocue 首个公开版本 AI 电台截图" loading="lazy" width="2000" height="1278" />
+        <div>
+          <time datetime={updates[0].date}>{updates[0].date} · v{updates[0].version}</time>
+          <h3>{updates[0].title}</h3>
+          <p>{updates[0].summary}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">FAQ</span>
+          <h2>常见问题</h2>
+        </div>
+        <p>关于安装、AI 模型、隐私、音源和源码状态，都在这里。</p>
+      </div>
+
+      <div class="faq">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
