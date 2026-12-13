@@ -19,11 +19,7 @@
 
 要求：Windows 10/11 64 位。当前为 Beta。
 
-0.1.0 暂未提供 Windows 安装包，后续在 Releases 发布。
-
-发布后：
-
-1. 从 Releases 下载 `Aurocue-*-windows-x64-setup.exe`。
+1. 从 Releases 下载 `Aurocue-0.1.0-windows-x64-setup.exe`。
 2. 运行 NSIS 安装包；SmartScreen 提示时选择“更多信息 → 仍要运行”。
 3. 百度网盘等依赖网页登录的功能尚未在 Windows 实机完整验证。
 

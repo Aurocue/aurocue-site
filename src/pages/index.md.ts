@@ -51,7 +51,7 @@ export const GET: APIRoute = () => {
   lines.push(`- [所有版本](${downloads.allUrl})`);
   lines.push(`- [SHA256SUMS](${downloads.checksumUrl})`);
   lines.push(`- macOS：${downloads.macosRequirements}。文件：\`${downloads.macosFile}\``);
-  lines.push(`- Windows：${downloads.windowsRequirements}。0.1.0 暂未提供安装包，后续在 Releases 发布。`);
+  lines.push(`- Windows：${downloads.windowsRequirements}。文件：\`${downloads.windowsFile}\``);
   lines.push("");
   lines.push("macOS 首次安装：", "");
   downloads.macosSteps.forEach((step, index) => lines.push(`${index + 1}. ${step}`));

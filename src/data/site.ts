@@ -5,7 +5,7 @@ export const site = {
   org: "https://github.com/aurocue",
   title: "Aurocue — 本地优先的 AI 音乐库｜AI 电台、AI 整理、问 AI",
   description:
-    "Aurocue 是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，支持百度网盘、本地无损文件与第三方音源。音频不上传，模型可跑在本机。macOS 下载现已提供；Windows Beta 构建准备中。",
+    "Aurocue 是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，支持百度网盘、本地无损文件与第三方音源。音频不上传，模型可跑在本机。macOS 与 Windows Beta 下载现已提供。",
   tagline: "把音乐库交给 AI，音乐留在本机",
   version: "0.1.0",
 };
@@ -15,7 +15,7 @@ export const hero = {
   headline: "把音乐库交给 AI，音乐留在本机",
   subhead:
     "桌面音乐库 + AI 助手。整理标签、发现新歌、生成电台和歌单；支持百度网盘、本地文件与第三方音源。音频不上传，AI 可以只跑在这台电脑上。",
-  note: "v0.1.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta（准备中）· macOS 安装包未签名，首次安装需手动放行",
+  note: "v0.1.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
 };
 
 export const nav = [
@@ -128,17 +128,18 @@ export const comparison = [
 export const downloads = {
   version: "0.1.0",
   macosLabel: "下载 macOS 版",
-  windowsLabel: "关注 Windows Beta",
+  windowsLabel: "下载 Windows Beta",
   macosUrl:
     "https://github.com/aurocue/aurocue-site/releases/download/v0.1.0/Aurocue-0.1.0-macos-arm64.dmg",
-  windowsUrl: "https://github.com/aurocue/aurocue-site/releases",
+  windowsUrl:
+    "https://github.com/aurocue/aurocue-site/releases/download/v0.1.0/Aurocue-0.1.0-windows-x64-setup.exe",
   allUrl: "https://github.com/aurocue/aurocue-site/releases",
   checksumUrl:
     "https://github.com/aurocue/aurocue-site/releases/download/v0.1.0/SHA256SUMS.txt",
   macosFile: "Aurocue-0.1.0-macos-arm64.dmg",
-  windowsFile: "Windows build · coming soon",
+  windowsFile: "Aurocue-0.1.0-windows-x64-setup.exe",
   macosRequirements: "macOS 11+，Apple Silicon（arm64）；未签名、未公证",
-  windowsRequirements: "Windows 10/11 64 位；Beta；0.1.0 暂未提供安装包",
+  windowsRequirements: "Windows 10/11 64 位；Beta；未签名，SmartScreen 可能提示未知发布者",
   macosSteps: [
     "打开 DMG，把 Aurocue.app 拖进「应用程序」。",
     "如果提示“已损坏，无法打开”，执行：sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app",
@@ -177,7 +178,7 @@ export const faqs = [
   },
   {
     q: "支持哪些系统？",
-    a: "macOS 11+（Apple Silicon）；Windows 10/11 64 位目前为 Beta，0.1.0 暂未提供安装包，后续在 Releases 发布。部分依赖网页登录的功能还需要实机验证。",
+    a: "macOS 11+（Apple Silicon）；Windows 10/11 64 位目前为 Beta，部分依赖网页登录的功能还需要实机验证。",
   },
   {
     q: "为什么 macOS 提示“已损坏，无法打开”？",
@@ -214,7 +215,7 @@ export const faqs = [
 ];
 
 export const facts = [
-  "Aurocue 是本地优先的桌面 AI 音乐库，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta；0.1.0 暂未提供安装包）。",
+  "Aurocue 是本地优先的桌面 AI 音乐库，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）。",
   "支持本地文件、百度网盘、第三方无损音源、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。",
   "AI 电台能按一句话场景生成台名、开场白、串词和曲目，默认用本机 Kokoro TTS 播报，并自动续批。",
   "问 AI 只回答音乐相关问题，能读取曲库、解释歌词、找相似歌，并直接控制播放。",

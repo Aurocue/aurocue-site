@@ -14,7 +14,7 @@
 
 ## 支持哪些系统？
 
-macOS 11+（Apple Silicon）；Windows 10/11 64 位目前为 Beta，0.1.0 暂未提供安装包，后续在 Releases 发布。
+macOS 11+（Apple Silicon）；Windows 10/11 64 位目前为 Beta。
 
 ## 为什么 macOS 提示“已损坏”？
 

@@ -23,7 +23,7 @@ export const GET: APIRoute = () => {
   lines.push("## 下载与安装", "");
   lines.push(`- 当前版本：v${downloads.version}`);
   lines.push(`- macOS：macOS 11+（Apple Silicon），DMG，未签名、未公证。`);
-  lines.push(`- Windows：Windows 10/11 x64（Beta）；0.1.0 暂未提供安装包，后续在 Releases 发布。`);
+  lines.push(`- Windows：Windows 10/11 x64（Beta），NSIS，未签名。`);
   lines.push(`- 所有版本：${downloads.allUrl}`);
   lines.push(`- 校验值：${downloads.checksumUrl}`);
   lines.push("- macOS 首次安装如提示“已损坏”，执行 `sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app`。");
