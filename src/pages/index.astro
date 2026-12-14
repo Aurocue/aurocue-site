@@ -28,6 +28,16 @@ const asset = (path: string) => `${base}${path}`;
           <span>把音乐库交给 AI，<br />音乐留在本机</span>
         </h1>
         <p class="hero-sub">{hero.subhead}</p>
+        <div class="client-strip" aria-label="支持通过 MCP 控制的 AI 工具">
+          <span class="client-strip-label">MCP 控制</span>
+          <ul class="client-list">
+            <li><img src={asset("clients/claude.svg")} alt="Claude Desktop" width="17" height="17" loading="lazy" /><span>Claude Desktop</span></li>
+            <li><img src={asset("clients/cursor.svg")} alt="Cursor" width="17" height="17" loading="lazy" /><span>Cursor</span></li>
+            <li><img src={asset("clients/vscode.svg")} alt="VS Code" width="17" height="17" loading="lazy" /><span>VS Code</span></li>
+            <li><img src={asset("clients/opencode.svg")} alt="OpenCode" width="17" height="17" loading="lazy" /><span>OpenCode</span></li>
+            <li><img src={asset("clients/claudecode.svg")} alt="Claude Code" width="17" height="17" loading="lazy" /><span>Claude Code</span></li>
+          </ul>
+        </div>
         <p class="hero-name">{hero.nameNote}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={`${base}#download`}>下载 macOS 版</a>
