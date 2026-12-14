@@ -3,7 +3,6 @@ import {
   site,
   features,
   deepDives,
-  privacy,
   sources,
   comparison,
   downloads,
@@ -42,10 +41,6 @@ export const GET: APIRoute = () => {
     item.points.forEach((point) => lines.push(`- ${point}`));
     lines.push("");
   });
-  lines.push("## 本地优先与隐私", "");
-  lines.push(privacy.body, "");
-  privacy.points.forEach((point) => lines.push(`- ${point}`));
-  lines.push("");
   lines.push("## 支持的音乐来源", "");
   lines.push("| 来源 | 能做什么 | 边界 |", "|---|---|---|");
   sources.forEach(([name, what, limit]) => lines.push(`| ${name} | ${what} | ${limit} |`));

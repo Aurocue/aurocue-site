@@ -50,7 +50,6 @@ export const nav = [
   { label: "是什么", href: "#what" },
   { label: "AI 能力", href: "#ai" },
   { label: "界面", href: "#shots" },
-  { label: "本地优先", href: "#privacy" },
   { label: "下载", href: "#download" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -123,18 +122,6 @@ export const deepDives = [
     caption: "AI 整理：批量补全曲风、年代和介绍",
   },
 ];
-
-export const privacy = {
-  title: "本地优先，不是口号",
-  body:
-    "音频文件不上传。默认连接本机 Unsloth Studio 的 Qwen4，只把歌名、歌手、专辑、文件名和已有歌词片段发给模型。百度网盘用内置浏览器授权，不读取、不保存 Cookie；MCP 只监听 127.0.0.1。",
-  points: [
-    "音频不上传，模型可以只跑本机",
-    "百度网盘登录态留在内置浏览器",
-    "MCP 只监听本机，不暴露局域网",
-    "曲库、下载和日志都在本机",
-  ],
-};
 
 export const sources = [
   ["本地文件", "自动扫描、标签识别、离线播放、歌词", "支持 FLAC、MP3、M4A、AAC、WAV、AIFF；DSD/APE 等按转码能力"],
