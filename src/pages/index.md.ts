@@ -10,6 +10,7 @@ import {
   faqs,
   facts,
   entity,
+  mcp,
 } from "../data/site";
 
 export const GET: APIRoute = () => {
@@ -41,6 +42,14 @@ export const GET: APIRoute = () => {
     item.points.forEach((point) => lines.push(`- ${point}`));
     lines.push("");
   });
+  lines.push("## MCP 工具", "");
+  lines.push(mcp.intro, "");
+  mcp.groups.forEach((group) => {
+    lines.push(`### ${group.title}（${group.tools.length}）`, "");
+    group.tools.forEach(([name, desc]) => lines.push(`- \`${name}\`：${desc}`));
+    lines.push("");
+  });
+  lines.push(mcp.note, "");
   lines.push("## 支持的音乐来源", "");
   lines.push("| 来源 | 能做什么 | 边界 |", "|---|---|---|");
   sources.forEach(([name, what, limit]) => lines.push(`| ${name} | ${what} | ${limit} |`));

@@ -50,6 +50,7 @@ export const nav = [
   { label: "是什么", href: "#what" },
   { label: "AI 能力", href: "#ai" },
   { label: "界面", href: "#shots" },
+  { label: "MCP", href: "#mcp" },
   { label: "下载", href: "#download" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -122,6 +123,76 @@ export const deepDives = [
     caption: "AI 整理：批量补全曲风、年代和介绍",
   },
 ];
+
+export const mcp = {
+  title: "MCP：AI 能完整操作播放器",
+  intro:
+    "内置 MCP 服务只监听 127.0.0.1，默认端口 18937；支持 HTTP 和 stdio 桥接，token 可选。Claude、Cursor、Codex、豆包工作、WorkBuddy 等客户端接入后，能读状态、点歌、改队列、切页、生成电台，也能截一张当前界面。",
+  note: "HTTP：http://127.0.0.1:18937/mcp ｜ stdio：App 二进制加 --mcp-stdio ｜ 只监听本机，不暴露局域网",
+  groups: [
+    {
+      title: "播放与音量",
+      tools: [
+        ["aurora_player_state", "当前曲目、进度、音量、模式和队列"],
+        ["aurora_pause", "暂停"],
+        ["aurora_resume", "继续播放"],
+        ["aurora_toggle_playback", "播放 / 暂停切换"],
+        ["aurora_next_track", "下一首"],
+        ["aurora_previous_track", "上一首"],
+        ["aurora_seek", "跳到指定秒数"],
+        ["aurora_set_volume", "音量 0–1"],
+      ],
+    },
+    {
+      title: "曲库与点歌",
+      tools: [
+        ["aurora_search_library", "搜本地曲库，返回 id、歌名、歌手、时长"],
+        ["aurora_play_track", "按曲目 id 播放"],
+        ["aurora_play_query", "搜索并播放，结果一起进队列"],
+        ["aurora_set_favorite", "收藏 / 取消收藏"],
+        ["aurora_listening_taste", "按播放次数和完播率分析口味"],
+      ],
+    },
+    {
+      title: "队列管理",
+      tools: [
+        ["aurora_queue_list", "读取完整队列和 0 开始的 index"],
+        ["aurora_queue_add", "加到末尾、下一首或指定位置"],
+        ["aurora_queue_insert", "插入指定 index"],
+        ["aurora_queue_remove", "按 index、id 或关键词删除"],
+        ["aurora_queue_move", "移动单曲，不打断当前播放"],
+        ["aurora_queue_reorder", "按完整排列重排整个队列"],
+        ["aurora_queue_replace", "替换整个队列，可只换不播"],
+        ["aurora_queue_clear", "清空队列并停止播放"],
+        ["aurora_queue_shuffle", "打乱队列"],
+        ["aurora_queue_play", "跳到队列指定位置播放"],
+      ],
+    },
+    {
+      title: "模式与界面",
+      tools: [
+        ["aurora_set_play_mode", "随机播放、循环 off / all / one"],
+        ["aurora_navigate", "切换发现、电台、榜单、曲库、下载等页面"],
+        ["aurora_screenshot", "WebView 截图，不需要录屏权限"],
+      ],
+    },
+    {
+      title: "AI 电台",
+      tools: [
+        ["aurora_start_radio", "一句话生成电台并开播"],
+        ["aurora_stop_radio", "停止电台，不影响普通播放"],
+      ],
+    },
+    {
+      title: "环境、设置与同步",
+      tools: [
+        ["aurora_environment", "当前时间、城市和天气"],
+        ["aurora_get_settings", "读取非敏感设置，不含 API Key"],
+        ["aurora_sync_baidu", "扫描网盘目录，同步新歌和 CUE 分轨"],
+      ],
+    },
+  ],
+};
 
 export const sources = [
   ["本地文件", "自动扫描、标签识别、离线播放、歌词", "支持 FLAC、MP3、M4A、AAC、WAV、AIFF；DSD/APE 等按转码能力"],

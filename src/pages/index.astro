@@ -11,9 +11,16 @@ import {
   updates,
   faqs,
   entity,
+  mcp,
 } from "../data/site";
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
+const mcpCount = mcp.groups.reduce((sum, group) => sum + group.tools.length, 0);
+const mcpColumns = [
+  [mcp.groups[0], mcp.groups[3]],
+  [mcp.groups[2]],
+  [mcp.groups[1], mcp.groups[4], mcp.groups[5]],
+];
 const asset = (path: string) => `${base}${path}`;
 ---
 
@@ -165,6 +172,40 @@ const asset = (path: string) => `${base}${path}`;
           </div>
         </article>
       ))}
+    </div>
+  </section>
+
+  <section class="section" id="mcp">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">MCP CONTROL</span>
+          <h2>MCP：{mcpCount} 个工具，AI 能完整操作播放器</h2>
+        </div>
+        <p>{mcp.intro}</p>
+      </div>
+
+      <div class="mcp-grid">
+        {mcpColumns.map((column) => (
+          <div class="mcp-col">
+            {column.map((group) => (
+              <article class="mcp-card">
+                <header>
+                  <h3>{group.title}</h3>
+                  <span>{group.tools.length}</span>
+                </header>
+                <ul>
+                  {group.tools.map(([name, desc]) => (
+                    <li><code>{name}</code><span>{desc}</span></li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+
+      <p class="mcp-note">{mcp.note}</p>
     </div>
   </section>
 

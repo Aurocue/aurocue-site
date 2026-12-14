@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { site, facts, features, faqs, downloads, entity } from "../data/site";
+import { site, facts, features, faqs, downloads, entity, mcp } from "../data/site";
 
 export const GET: APIRoute = () => {
   const lines: string[] = [];
@@ -28,6 +28,14 @@ export const GET: APIRoute = () => {
     lines.push(`- ${item.title}：${item.blurb}${item.detail}`);
   });
   lines.push("");
+  lines.push("## MCP 工具", "");
+  lines.push(mcp.intro, "");
+  mcp.groups.forEach((group) => {
+    lines.push(`### ${group.title}（${group.tools.length}）`, "");
+    group.tools.forEach(([name, desc]) => lines.push(`- \`${name}\`：${desc}`));
+    lines.push("");
+  });
+  lines.push(mcp.note, "");
   lines.push("## 下载与安装", "");
   lines.push(`- 当前版本：v${downloads.version}`);
   lines.push(`- macOS：macOS 11+（Apple Silicon），DMG，未签名、未公证。`);
