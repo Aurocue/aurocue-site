@@ -628,8 +628,8 @@ a {
 .client-list li {
   display: flex;
   align-items: center;
-  gap: 7px;
-  height: 34px;
+  gap: 8px;
+  height: 36px;
   padding: 0 10px 0 8px;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -654,11 +654,15 @@ a {
 }
 
 .client-list img {
-  width: 17px;
-  height: 17px;
-  opacity: 0.66;
-  filter: brightness(0) invert(1);
+  width: 20px;
+  height: 20px;
+  opacity: 0.85;
+  object-fit: contain;
   transition: opacity 0.2s ease;
+}
+
+.client-list img.invert {
+  filter: invert(1);
 }
 
 .client-list li:hover img {
