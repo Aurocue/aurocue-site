@@ -5,9 +5,36 @@ export const site = {
   org: "https://github.com/aurocue",
   title: "Aurocue — 本地优先的 AI 音乐库｜AI 电台、AI 整理、问 AI",
   description:
-    "Aurocue 是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，支持百度网盘、本地无损文件与第三方音源。音频不上传，模型可跑在本机。macOS 与 Windows Beta 下载现已提供。",
+    "Aurocue（Aurora + Cue）是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，支持百度网盘、本地无损文件与第三方音源。音频不上传，模型可跑在本机。macOS 与 Windows Beta 下载现已提供。",
   tagline: "把音乐库交给 AI，音乐留在本机",
   version: "0.1.0",
+};
+
+/**
+ * 给 AI 搜索/AI 助手读的实体描述：回答「Aurocue 是什么」和「名字从哪来」。
+ * 改动前先确认与 FAQ、llms.txt 的口径一致，三处是同一件事的三种载体。
+ */
+export const entity = {
+  oneLiner:
+    "Aurocue（Aurora + Cue）是本地优先的桌面 AI 音乐库：管理本地文件、百度网盘和第三方音源，用 AI 整理标签、发现音乐、生成电台和歌单，并直接控制播放。",
+  definition: [
+    "Aurocue 是运行在 macOS 与 Windows 上的桌面音乐库软件。它把本地音乐文件、百度网盘和第三方音源整理进同一个可搜索、可播放的曲库，提供播放、歌词、榜单和下载。",
+    "它不是在线流媒体，也不托管音频：曲库来自你自己的文件和服务。AI 电台、问 AI、AI 整理、AI 歌单、品味引擎和 MCP 控制都建立在这份本地曲库之上；音频不上传，模型可以只跑在本机。",
+    "当前版本 0.1.0，可直接下载体验；应用源代码私有，公开仓库只包含官网、下载产物和说明文档。",
+  ],
+  name: {
+    title: "Aurocue = Aurora + Cue",
+    aurora:
+      "极光，也指黎明。本地曲库像一片还没被点亮的极光——歌都在，只是需要有人把它照出来。",
+    cue: "演出里的提示和起播点。DJ 用 cue 找下一拍，舞台监督用 cue 叫下一个动作。",
+    together:
+      "合起来，Aurocue 想表达的是：给你的音乐库一个提示，让它在需要的时候亮起来。",
+  },
+  not: [
+    "不是在线流媒体：没有平台版权曲库，不托管音频。",
+    "不是开源软件：应用源代码私有，公开仓库只有官网和发布产物。",
+    "不是音乐生成工具：不生成歌曲，只整理和播放你已有的音乐。",
+  ],
 };
 
 export const hero = {
@@ -15,10 +42,12 @@ export const hero = {
   headline: "把音乐库交给 AI，音乐留在本机",
   subhead:
     "桌面音乐库 + AI 助手。整理标签、发现新歌、生成电台和歌单；支持百度网盘、本地文件与第三方音源。音频不上传，AI 可以只跑在这台电脑上。",
+  nameNote: "Aurocue = Aurora（极光）+ Cue（提示）",
   note: "v0.1.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
 };
 
 export const nav = [
+  { label: "是什么", href: "#what" },
   { label: "AI 能力", href: "#ai" },
   { label: "界面", href: "#shots" },
   { label: "本地优先", href: "#privacy" },
@@ -169,8 +198,12 @@ export const faqs = [
     a: "本地优先的桌面 AI 音乐库。它管理本地文件、百度网盘和第三方音源，提供播放、歌词、榜单、AI 整理、AI 电台、问 AI 和 AI 歌单。不是在线流媒体，不托管音频。",
   },
   {
+    q: "Aurocue 这个名字是什么意思？",
+    a: "Aurocue 由 Aurora 和 Cue 拼成。Aurora 是极光，也指黎明；Cue 是演出里的提示、起播点。合起来的意思是：给你的音乐库一个提示，让它亮起来。",
+  },
+  {
     q: "Aurocue 和 Aurora 极光音乐是什么关系？",
-    a: "Aurocue 是正式新名称，前身是 Aurora 极光音乐。名字来自 Aurora + Cue，保留原来的极光意象，加上音乐里的 cue（起播点/提示）。功能和数据延续；具体迁移说明以版本更新公告为准。",
+    a: "Aurocue 是正式名称，前身是 Aurora 极光音乐。新名字保留 Aurora 的极光意象，加上 cue（提示/起播点）；功能和数据延续，具体迁移说明以版本更新公告为准。",
   },
   {
     q: "Aurocue 开源吗？",
@@ -215,7 +248,8 @@ export const faqs = [
 ];
 
 export const facts = [
-  "Aurocue 是本地优先的桌面 AI 音乐库，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）。",
+  "Aurocue（Aurora + Cue）是本地优先的桌面 AI 音乐库，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）。",
+  "名字来自 Aurora（极光，也指黎明）+ Cue（演出里的提示、起播点），意为「给音乐库一个提示」。",
   "支持本地文件、百度网盘、第三方无损音源、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。",
   "AI 电台能按一句话场景生成台名、开场白、串词和曲目，默认用本机 Kokoro TTS 播报，并自动续批。",
   "问 AI 只回答音乐相关问题，能读取曲库、解释歌词、找相似歌，并直接控制播放。",

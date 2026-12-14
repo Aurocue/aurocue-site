@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import Logo from "../components/Logo.astro";
-import { site, nav, features, faqs, downloads } from "../data/site";
+import { site, nav, features, faqs, downloads, entity } from "../data/site";
 
 type Props = {
   title?: string;
@@ -20,11 +20,12 @@ const jsonLd = {
       "@type": "Organization",
       "@id": `${site.url}#organization`,
       name: "Aurocue",
+      alternateName: "Aurora 极光音乐",
       url: site.url,
       logo: `${site.url}icon-512.png`,
       sameAs: [site.org, site.repo],
-      description:
-        "Aurocue 是本地优先的 AI 音乐库，面向 macOS 与 Windows。应用源代码私有；公开仓库只包含官网与发布产物。",
+      slogan: site.tagline,
+      description: `${entity.oneLiner} 名字来自 Aurora（极光，也指黎明）+ Cue（演出里的提示、起播点）。应用源代码私有；公开仓库只包含官网与发布产物。`,
     },
     {
       "@type": "WebSite",
@@ -33,14 +34,33 @@ const jsonLd = {
       name: "Aurocue",
       inLanguage: "zh-CN",
       publisher: { "@id": `${site.url}#organization` },
+      about: { "@id": `${site.url}#app` },
+    },
+    {
+      "@type": "WebPage",
+      "@id": `${site.url}#webpage`,
+      url: site.url,
+      name: site.title,
+      description: entity.oneLiner,
+      inLanguage: "zh-CN",
+      isPartOf: { "@id": `${site.url}#website` },
+      about: { "@id": `${site.url}#app` },
+      mainEntity: { "@id": `${site.url}#app` },
     },
     {
       "@type": "SoftwareApplication",
       "@id": `${site.url}#app`,
       name: "Aurocue",
+      alternateName: "Aurora 极光音乐",
+      description: entity.oneLiner,
       applicationCategory: "MultimediaApplication",
+      applicationSubCategory: "Music Player",
       operatingSystem: "macOS 11+, Windows 10/11",
+      softwareRequirements: "macOS 11+（Apple Silicon）；Windows 10/11 64 位（Beta）",
       softwareVersion: downloads.version,
+      keywords:
+        "Aurocue, AI 音乐库, 本地音乐库, 桌面音乐播放器, AI 电台, 问 AI, AI 整理, AI 歌单, MCP, 百度网盘音乐",
+      sameAs: [site.repo],
       downloadUrl: `${site.url}#download`,
       featureList: features.map((item) => `${item.title}：${item.blurb}`),
       screenshot: [

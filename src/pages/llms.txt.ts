@@ -1,13 +1,21 @@
 import type { APIRoute } from "astro";
-import { site, facts, features, faqs, downloads } from "../data/site";
+import { site, facts, features, faqs, downloads, entity } from "../data/site";
 
 export const GET: APIRoute = () => {
   const lines: string[] = [];
   lines.push("# Aurocue", "");
-  lines.push(
-    "> Aurocue 是一个本地优先的 AI 音乐库，面向 macOS 与 Windows。它把本地文件、百度网盘和第三方无损音源整理成可搜索、可播放的库，并用 AI 完成标签整理、发现、电台、歌单和播放控制。音频不上传；应用源代码私有。",
-    "",
-  );
+  lines.push(`> ${entity.oneLiner}音频不上传；应用源代码私有。`, "");
+  lines.push("## 一句话定义", "");
+  lines.push(entity.oneLiner, "");
+  lines.push("## 名字由来", "");
+  lines.push(`**${entity.name.title}**`, "");
+  lines.push(`- **Aurora**：${entity.name.aurora}`);
+  lines.push(`- **Cue**：${entity.name.cue}`);
+  lines.push(`- ${entity.name.together}`);
+  lines.push("");
+  lines.push("## 它不是什么", "");
+  entity.not.forEach((item) => lines.push(`- ${item}`));
+  lines.push("");
   lines.push("## 产品事实", "");
   facts.forEach((fact) => lines.push(`- ${fact}`));
   lines.push("- 官网：https://aurocue.github.io/aurocue-site/");

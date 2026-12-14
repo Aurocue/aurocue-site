@@ -1,7 +1,6 @@
 import type { APIRoute } from "astro";
 import {
   site,
-  hero,
   features,
   deepDives,
   privacy,
@@ -11,6 +10,7 @@ import {
   updates,
   faqs,
   facts,
+  entity,
 } from "../data/site";
 
 export const GET: APIRoute = () => {
@@ -19,7 +19,17 @@ export const GET: APIRoute = () => {
   lines.push(`> ${site.tagline}。本地优先的 AI 音乐库，面向 macOS 与 Windows。`, "");
   lines.push("> 完整文档索引请参见 [llms.txt](https://aurocue.github.io/aurocue-site/llms.txt)", "");
   lines.push("## Aurocue 是什么", "");
-  lines.push(hero.subhead, "");
+  lines.push(entity.oneLiner, "");
+  entity.definition.forEach((paragraph) => lines.push(paragraph, ""));
+  lines.push("## Aurocue 的名字从哪来", "");
+  lines.push(`**${entity.name.title}**`, "");
+  lines.push(`- **Aurora**：${entity.name.aurora}`);
+  lines.push(`- **Cue**：${entity.name.cue}`);
+  lines.push(`- ${entity.name.together}`);
+  lines.push("");
+  lines.push("它不是什么：", "");
+  entity.not.forEach((item) => lines.push(`- ${item}`));
+  lines.push("");
   lines.push("## 产品事实", "");
   facts.forEach((fact) => lines.push(`- ${fact}`));
   lines.push("");

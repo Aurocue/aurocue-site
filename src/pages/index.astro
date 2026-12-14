@@ -11,6 +11,7 @@ import {
   downloads,
   updates,
   faqs,
+  entity,
 } from "../data/site";
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
@@ -27,6 +28,7 @@ const asset = (path: string) => `${base}${path}`;
           <span>把音乐库交给 AI，<br />音乐留在本机</span>
         </h1>
         <p class="hero-sub">{hero.subhead}</p>
+        <p class="hero-name">{hero.nameNote}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={`${base}#download`}>下载 macOS 版</a>
           <a class="btn btn-ghost" href={`${base}#download`}>Windows Beta</a>
@@ -47,6 +49,43 @@ const asset = (path: string) => `${base}${path}`;
           />
         </div>
         <div class="hero-badge"><i></i>AI 导播 · 本地 TTS</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="what">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">WHAT IS AUROCUE</span>
+          <h2>Aurocue 是什么？</h2>
+        </div>
+        <p>{entity.oneLiner}</p>
+      </div>
+
+      <div class="entity-panel">
+        <div class="entity-copy">
+          {entity.definition.map((paragraph) => <p>{paragraph}</p>)}
+          <ul class="entity-not">
+            {entity.not.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+
+        <aside class="entity-name" aria-labelledby="name-origin">
+          <span class="kicker">NAME ORIGIN</span>
+          <h3 id="name-origin">{entity.name.title}</h3>
+          <dl>
+            <div>
+              <dt>Aurora</dt>
+              <dd>{entity.name.aurora}</dd>
+            </div>
+            <div>
+              <dt>Cue</dt>
+              <dd>{entity.name.cue}</dd>
+            </div>
+          </dl>
+          <p class="name-note">{entity.name.together}</p>
+        </aside>
       </div>
     </div>
   </section>
@@ -268,7 +307,7 @@ const asset = (path: string) => `${base}${path}`;
           <span class="kicker">FAQ</span>
           <h2>常见问题</h2>
         </div>
-        <p>关于安装、AI 模型、隐私、音源和源码状态，都在这里。</p>
+        <p>关于名字、安装、AI 模型、隐私、音源和源码状态，都在这里。</p>
       </div>
 
       <div class="faq">
