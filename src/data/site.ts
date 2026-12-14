@@ -41,7 +41,7 @@ export const hero = {
   eyebrow: "AUROCUE · AI 可完全控制的音乐播放器",
   headline: "把音乐库交给 AI，音乐留在本机",
   subhead:
-    "AI 整理标签、生成电台和歌单，支持网盘、本地文件与第三方音源；音频不上传，模型可只跑本机。Claude、Cursor、Codex、Trae、Qoder、Cherry Studio 等主流 AI 工具可通过 MCP 完全控制播放器。",
+    "AI 整理标签、生成电台和歌单，支持网盘、本地文件与第三方音源；音频不上传，模型可只跑本机。Claude、Cursor、Codex、豆包工作、WorkBuddy 等主流 AI 工具可通过 MCP 完全控制播放器。",
   nameNote: "Aurocue = Aurora（极光）+ Cue（提示）",
   note: "v0.1.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
 };
