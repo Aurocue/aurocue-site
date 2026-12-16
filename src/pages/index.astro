@@ -53,7 +53,10 @@ const asset = (path: string) => `${base}${path}`;
           <a class="btn btn-primary" href={`${base}#download`}>下载 macOS 版</a>
           <a class="btn btn-ghost" href={`${base}#download`}>Windows Beta</a>
           <a class="btn btn-ghost" href={site.repo} target="_blank" rel="noopener">在 GitHub 查看</a>
+          <button class="btn btn-ghost btn-soon" type="button" data-platform="iOS">iOS 端</button>
+          <button class="btn btn-ghost btn-soon" type="button" data-platform="Android">Android 端</button>
         </div>
+        <p class="hero-soon" id="hero-soon" role="status" aria-live="polite"></p>
         <p class="hero-note">{hero.note}</p>
       </div>
 
@@ -356,4 +359,16 @@ const asset = (path: string) => `${base}${path}`;
       </div>
     </div>
   </section>
+
+<script>
+  const soonNote = document.getElementById("hero-soon");
+  document.querySelectorAll<HTMLButtonElement>(".btn-soon").forEach((button) => {
+    button.addEventListener("click", () => {
+      if (!soonNote) return;
+      soonNote.textContent = `${button.dataset.platform} 端正在研发中，敬请期待。`;
+      soonNote.classList.add("show");
+    });
+  });
+</script>
+
 </Base>

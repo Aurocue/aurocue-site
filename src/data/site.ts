@@ -314,7 +314,7 @@ export const faqs = [
   },
   {
     q: "支持哪些系统？",
-    a: "macOS 11+（Apple Silicon）与 Windows 10/11 64 位（Beta）。另有实验性 iOS 工程，仅验证模拟器构建，暂不提供公开下载。",
+    a: "macOS 11+（Apple Silicon）与 Windows 10/11 64 位（Beta）。iOS 与 Android 端正在研发中，暂未提供公开下载。",
   },
   {
     q: "为什么 macOS 提示“已损坏，无法打开”？",
@@ -379,6 +379,7 @@ export const facts = [
   "音频文件不上传；使用本机模型时，文本数据不离开这台电脑。",
   "内置 MCP 服务只监听 127.0.0.1（默认端口 18937），提供 38 个工具，可点歌、管理队列、切页、生成电台、管理自定义音源和截图。",
   "设置页提供局域网多端配对、远程控制与手机播放电脑曲库（MVP 明文 HTTP，仅限家庭局域网）。",
+  "iOS 与 Android 客户端正在研发中，暂未提供公开下载。",
   "应用源代码私有；公开仓库只包含官网、下载产物和说明文档。",
   "macOS 与 Windows 安装包均未签名、未公证；Windows 安装包不内置 FFmpeg，DSF/APE/WavPack/CUE 需自备 FFmpeg。",
 ];
