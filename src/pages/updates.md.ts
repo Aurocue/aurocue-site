@@ -8,6 +8,10 @@ export const GET: APIRoute = () => {
   updates.forEach((item) => {
     lines.push(`## v${item.version} · ${item.title}`, "");
     lines.push(`${item.date}`, "", item.summary, "");
+    if (item.highlights?.length) {
+      item.highlights.forEach((highlight) => lines.push(`- ${highlight}`));
+      lines.push("");
+    }
     lines.push(`截图：${site.url}screenshots/${item.image}`, "");
   });
   lines.push("## 下载", "");

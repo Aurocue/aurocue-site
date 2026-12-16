@@ -73,6 +73,10 @@ export const GET: APIRoute = () => {
   lines.push("## 最近更新", "");
   updates.forEach((item) => {
     lines.push(`### v${item.version} · ${item.title}`, "", item.date, "", item.summary, "");
+    if (item.highlights?.length) {
+      item.highlights.forEach((highlight) => lines.push(`- ${highlight}`));
+      lines.push("");
+    }
   });
   lines.push("## 常见问题", "");
   faqs.forEach((item) => lines.push(`### ${item.q}`, "", item.a, ""));

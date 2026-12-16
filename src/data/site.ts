@@ -5,9 +5,9 @@ export const site = {
   org: "https://github.com/aurocue",
   title: "Aurocue — 本地优先的 AI 音乐库｜AI 电台、AI 整理、问 AI",
   description:
-    "Aurocue（Aurora + Cue）是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，支持百度网盘、本地无损文件与第三方音源。音频不上传，模型可跑在本机。macOS 与 Windows Beta 下载现已提供。",
+    "Aurocue（Aurora + Cue）是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，管理本地音乐文件，支持自定义音源脚本与插件扩展。音频不上传，模型可跑在本机。macOS 与 Windows Beta 下载现已提供。",
   tagline: "把音乐库交给 AI，音乐留在本机",
-  version: "0.1.0",
+  version: "0.3.0",
 };
 
 /**
@@ -16,11 +16,11 @@ export const site = {
  */
 export const entity = {
   oneLiner:
-    "Aurocue（Aurora + Cue）是本地优先的桌面 AI 音乐库：管理本地文件、百度网盘和第三方音源，用 AI 整理标签、发现音乐、生成电台和歌单，并直接控制播放。",
+    "Aurocue（Aurora + Cue）是本地优先的桌面 AI 音乐库：以本地音乐文件为主体，按需接入自定义音源脚本、声明式电台源和插件，用 AI 整理标签、发现音乐、生成电台和歌单，并直接控制播放。",
   definition: [
-    "Aurocue 是运行在 macOS 与 Windows 上的桌面音乐库软件。它把本地音乐文件、百度网盘和第三方音源整理进同一个可搜索、可播放的曲库，提供播放、歌词、榜单和下载。",
-    "它不是在线流媒体，也不托管音频：曲库来自你自己的文件和服务。AI 电台、问 AI、AI 整理、AI 歌单、品味引擎和 MCP 控制都建立在这份本地曲库之上；音频不上传，模型可以只跑在本机。",
-    "当前版本 0.1.0，可直接下载体验；应用源代码私有，公开仓库只包含官网、下载产物和说明文档。",
+    "Aurocue 是运行在 macOS 与 Windows 上的桌面音乐库软件。它扫描并管理你的本地音乐文件，提供播放、歌词、本地歌单、收藏和下载队列；自定义 LX 音源脚本、声明式电台源与插件按需导入启用。",
+    "它不是在线流媒体，也不托管音频：曲库来自你自己的文件和服务。AI 电台、问 AI、AI 整理、AI 歌单、品味引擎、局域网多端配对和 MCP 控制都建立在这份本地曲库之上；音频不上传，模型可以只跑在本机。",
+    "当前版本 0.3.0，可直接下载体验；应用源代码私有，公开仓库只包含官网、下载产物和说明文档。",
   ],
   name: {
     title: "Aurocue = Aurora + Cue",
@@ -34,6 +34,7 @@ export const entity = {
     "不是在线流媒体：没有平台版权曲库，不托管音频。",
     "不是开源软件：应用源代码私有，公开仓库只有官网和发布产物。",
     "不是音乐生成工具：不生成歌曲，只整理和播放你已有的音乐。",
+    "默认不含第三方音乐服务内置插件：云盘、歌单同步、电台源和自定义音源脚本都需要自行导入并启用，安装包不内置脚本、Token 或凭据。",
   ],
 };
 
@@ -41,9 +42,9 @@ export const hero = {
   eyebrow: "AUROCUE · AI 可完全控制的音乐播放器",
   headline: "把音乐库交给 AI，音乐留在本机",
   subhead:
-    "AI 整理标签、生成电台和歌单，支持网盘、本地文件与第三方音源；音频不上传，模型可只跑本机。Claude、Cursor、Codex、豆包工作、WorkBuddy 等主流 AI 工具可通过 MCP 完全控制播放器。",
+    "AI 整理标签、生成电台和歌单，支持本地文件、自定义音源和插件扩展；音频不上传，模型可只跑本机。Claude、Cursor、Codex、豆包工作、WorkBuddy 等主流 AI 工具可通过 MCP 完全控制播放器。",
   nameNote: "Aurocue = Aurora（极光）+ Cue（提示）",
-  note: "v0.1.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
+  note: "v0.3.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
 };
 
 export const nav = [
@@ -64,12 +65,12 @@ export const features = [
   {
     title: "问 AI",
     blurb: "只聊音乐的侧边助手，能读曲库，也能控制播放。",
-    detail: "面板并排停靠；支持拖歌；可播放、暂停、切歌、下载、跳页。",
+    detail: "面板并排停靠；支持拖歌；可播放、暂停、切歌、下载、跳页，也能增删、移动和重排队列。",
   },
   {
     title: "AI 整理",
     blurb: "本机 Qwen4 补全歌手、专辑、曲风、年代和介绍。",
-    detail: "低置信度保留原值；确认后写回标签和文件名，不自动覆盖。",
+    detail: "低置信度保留原值；本地文件整理后默认写回标签并重命名，流媒体保留为建议。",
   },
   {
     title: "AI 歌单",
@@ -83,7 +84,7 @@ export const features = [
   },
   {
     title: "MCP 控制",
-    blurb: "本机 AI 客户端可以点歌、切页、生成电台、截图。",
+    blurb: "本机 AI 客户端可以点歌、改队列、切页、生成电台、管理音源、截图。",
     detail: "只监听 127.0.0.1；token 可选；WebView 快照不需要录屏权限。",
   },
 ];
@@ -105,8 +106,8 @@ export const deepDives = [
     kicker: "ASK AI",
     title: "只聊音乐，但能控制播放器",
     body:
-      "面板停在右侧，不挡列表。把歌拖进去，问歌词、编曲、背景或相似推荐；也可以直接说「播放最常听的 10 首」「下载班得瑞」「播放爵士电台」。它只回答音乐相关话题，越界会拒绝。",
-    points: ["拖歌进面板，切歌不丢上下文", "能读曲库、控制播放和下载", "音乐之外的问题会拒绝"],
+      "面板停在右侧，不挡列表。把歌拖进去，问歌词、编曲、背景或相似推荐；也可以直接说「播放最常听的 10 首」「下载班得瑞」「播放爵士电台」，或者让它增删、移动和重排当前队列。它只回答音乐相关话题，越界会拒绝。",
+    points: ["拖歌进面板，切歌不丢上下文", "能读曲库、控制播放和改队列", "音乐之外的问题会拒绝"],
     image: "aurocue-ask-ai.webp",
     alt: "Aurocue 问 AI 面板与 AI 整理页并排，显示用户提问「用一句话介绍《枫》」和回答",
     caption: "问 AI：面板并排，直接问歌词和背景",
@@ -116,8 +117,8 @@ export const deepDives = [
     kicker: "AI CURATION",
     title: "把缺标签的歌曲补完整",
     body:
-      "网盘和本地文件常常缺标签。Aurocue 把歌名、歌手、专辑、文件名和已有歌词发给本机 Qwen4，补全曲风、语言、年代和介绍；低置信度保留原值，确认后才写回。",
-    points: ["本机 Qwen4，不上传音频", "低置信度不强行覆盖", "确认后写回标签和文件名"],
+      "本地文件常常缺标签。Aurocue 把歌名、歌手、专辑、文件名和已有歌词发给本机 Qwen4，补全曲风、语言、年代和介绍；低置信度保留原值。本地文件整理后默认写回标签并重命名，流媒体保留为建议，可在设置里关闭自动应用。",
+    points: ["本机 Qwen4，不上传音频", "低置信度不强行覆盖", "本地文件默认写回并重命名"],
     image: "aurocue-ai-organize.webp",
     alt: "Aurocue AI 整理页面，显示 Qwen4 模型状态、曲目统计和待整理列表",
     caption: "AI 整理：批量补全曲风、年代和介绍",
@@ -127,7 +128,7 @@ export const deepDives = [
 export const mcp = {
   title: "MCP：AI 能完整操作播放器",
   intro:
-    "内置 MCP 服务只监听 127.0.0.1，默认端口 18937；支持 HTTP 和 stdio 桥接，token 可选。Claude、Cursor、Codex、豆包工作、WorkBuddy 等客户端接入后，能读状态、点歌、改队列、切页、生成电台，也能截一张当前界面。",
+    "内置 MCP 服务只监听 127.0.0.1，默认端口 18937；支持 HTTP 和 stdio 桥接，token 可选。Claude、Cursor、Codex、豆包工作、WorkBuddy 等客户端接入后，能读状态、点歌、改队列、切页、生成电台、管理自定义音源，也能截一张当前界面。",
   note: "HTTP：http://127.0.0.1:18937/mcp ｜ stdio：App 二进制加 --mcp-stdio ｜ 只监听本机，不暴露局域网",
   groups: [
     {
@@ -173,6 +174,7 @@ export const mcp = {
       tools: [
         ["aurora_set_play_mode", "随机播放、循环 off / all / one"],
         ["aurora_navigate", "切换发现、电台、榜单、曲库、下载等页面"],
+        ["aurora_ui_exec", "在应用 WebView 内执行 UI 调试脚本"],
         ["aurora_screenshot", "WebView 截图，不需要录屏权限"],
       ],
     },
@@ -184,28 +186,39 @@ export const mcp = {
       ],
     },
     {
-      title: "环境、设置与同步",
+      title: "源脚本管理",
+      tools: [
+        ["aurora_source_list", "列出自定义 LX 源记录（不含脚本正文）"],
+        ["aurora_source_import_text", "导入 LX 脚本文本，只做静态校验不执行"],
+        ["aurora_source_enable", "启用源并等待握手完成"],
+        ["aurora_source_disable", "停用源并关闭执行体"],
+        ["aurora_source_status", "读取所有源的运行时状态"],
+        ["aurora_source_logs", "读取源沙箱执行日志（已脱敏，最多 500 条）"],
+        ["aurora_source_clear_logs", "清空源的内存日志缓冲"],
+      ],
+    },
+    {
+      title: "环境与设置",
       tools: [
         ["aurora_environment", "当前时间、城市和天气"],
         ["aurora_get_settings", "读取非敏感设置，不含 API Key"],
-        ["aurora_sync_baidu", "扫描网盘目录，同步新歌和 CUE 分轨"],
       ],
     },
   ],
 };
 
 export const sources = [
-  ["本地文件", "自动扫描、标签识别、离线播放、歌词", "支持 FLAC、MP3、M4A、AAC、WAV、AIFF；DSD/APE 等按转码能力"],
-  ["百度网盘", "内置浏览器授权、目录导入、同步、下载、在线播放", "依赖百度网页版；改版可能失效；不读取/保存 Cookie"],
-  ["Radio Browser", "全球直播电台、按曲风/国家筛选、收藏", "只代理播放，不录制、不下载、不回放"],
-  ["Apple Music / 网易云 / ListenBrainz", "展示排名，本地有歌才可播", "只展示排名；版权归来源"],
-  ["网易云", "扫码登录，同步「我喜欢的音乐」元数据", "只同步歌名/歌手/封面；不下载网易云音频"],
-  ["LRCLIB", "自动补全 LRC 歌词", "第三方歌词库；没有歌词时可手动重试"],
+  ["本地文件", "自动扫描、标签识别、离线播放、歌词", "支持 FLAC、MP3、M4A、AAC、WAV、AIFF；DSF/APE/WavPack/CUE 分轨需本机 FFmpeg"],
+  ["只读元数据搜索", "发布包启用 Internet Archive、酷我、酷狗、QQ、网易云、咪咕等搜索、歌词与封面", "只读元数据，不含音频直链；非官方接口可能变更；播放需自定义源脚本解析"],
+  ["自定义 LX 音源", "导入并启用脚本后解析在线曲目的播放与下载", "需自行导入并启用；不内置脚本、Token 或凭据；非官方合作，遵守来源条款"],
+  ["声明式电台源", "按导入的 JSON 配置渲染筛选与直播流", "需自行导入电台源；只代理播放，不录制、不落盘"],
+  ["插件中心", "导入 .aurora-plugin（签名校验、WASM 沙箱）；云盘、歌单同步、电台源、音源解析的通用契约", "默认不含第三方音乐服务内置插件；官方签名插件包尚未随安装包提供"],
+  ["歌词与榜单", "LRCLIB 补全 LRC 歌词；Apple Music / ListenBrainz 展示排名，本地有歌才可播", "LRCLIB 可关闭；榜单只展示公开排名，版权归来源"],
 ];
 
 export const comparison = [
-  ["曲库", "本地文件", "平台版权库", "本地 + 百度网盘 + 第三方音源"],
-  ["标签整理", "手动", "平台已完成", "AI 补全，确认后写回"],
+  ["曲库", "本地文件", "平台版权库", "本地 + 自定义音源 + 插件"],
+  ["标签整理", "手动", "平台已完成", "AI 补全，写回或保留建议"],
   ["发现", "随机/手动", "平台算法", "本地品味引擎 + AI"],
   ["电台", "固定栏目", "平台电台", "一句话生成节目 + TTS 主持"],
   ["AI 操作播放器", "通常没有", "有限", "问 AI + 本机 MCP"],
@@ -213,18 +226,18 @@ export const comparison = [
 ];
 
 export const downloads = {
-  version: "0.1.0",
+  version: "0.3.0",
   macosLabel: "下载 macOS 版",
   windowsLabel: "下载 Windows Beta",
   macosUrl:
-    "https://github.com/aurocue/aurocue-site/releases/download/v0.1.0/Aurocue-0.1.0-macos-arm64.dmg",
+    "https://github.com/aurocue/aurocue-site/releases/download/v0.3.0/Aurocue-0.3.0-macos-arm64.dmg",
   windowsUrl:
-    "https://github.com/aurocue/aurocue-site/releases/download/v0.1.0/Aurocue-0.1.0-windows-x64-setup.exe",
+    "https://github.com/aurocue/aurocue-site/releases/download/v0.3.0/Aurocue-0.3.0-windows-x64-setup.exe",
   allUrl: "https://github.com/aurocue/aurocue-site/releases",
   checksumUrl:
-    "https://github.com/aurocue/aurocue-site/releases/download/v0.1.0/SHA256SUMS.txt",
-  macosFile: "Aurocue-0.1.0-macos-arm64.dmg",
-  windowsFile: "Aurocue-0.1.0-windows-x64-setup.exe",
+    "https://github.com/aurocue/aurocue-site/releases/download/v0.3.0/SHA256SUMS.txt",
+  macosFile: "Aurocue-0.3.0-macos-arm64.dmg",
+  windowsFile: "Aurocue-0.3.0-windows-x64-setup.exe",
   macosRequirements: "macOS 11+，Apple Silicon（arm64）；未签名、未公证",
   windowsRequirements: "Windows 10/11 64 位；Beta；未签名，SmartScreen 可能提示未知发布者",
   macosSteps: [
@@ -235,11 +248,43 @@ export const downloads = {
   windowsSteps: [
     "运行 NSIS 安装包。",
     "SmartScreen 提示时选择「更多信息 → 仍要运行」。",
-    "百度网盘等依赖网页登录的功能尚未在 Windows 实机完整验证。",
+    "MP3/FLAC/AAC/WAV 等常见格式可直接播放；DSF/APE/WavPack/CUE 需先安装 FFmpeg（winget install Gyan.FFmpeg），或把 ffmpeg.exe 放到 Aurocue.exe 同目录。",
   ],
 };
 
-export const updates = [
+export const updates: Array<{
+  version: string;
+  date: string;
+  title: string;
+  summary: string;
+  highlights?: string[];
+  image: string;
+  href: string;
+}> = [
+  {
+    version: "0.3.0",
+    date: "2026-12-16",
+    title: "插件化内核、自定义音源与局域网多端协同",
+    summary: "默认安装包变成离线可用的本地音乐库：插件中心支持签名校验与 WASM 沙箱；自定义 LX 音源脚本与只读元数据源按需启用；Windows 安装包降到约 23 MB；新增局域网多端配对。",
+    highlights: [
+      "插件中心：导入 .aurora-plugin，校验签名与哈希，在沙箱内运行，可回滚和卸载",
+      "自定义 LX 音源：本地沙箱解析 musicUrl，网络请求经宿主代理与域名白名单",
+      "只读元数据源：Internet Archive、酷我、酷狗、QQ、网易云、咪咕等可启用、调优先级和健康检查",
+      "Windows 安装包不再内置 FFmpeg，常见格式直接播放；DSF/APE/CUE 需自备 FFmpeg",
+      "局域网多端配对：设备配对、远程控制与手机播放电脑曲库（MVP，明文 HTTP，仅限家庭局域网）",
+      "MCP 工具扩展到 38 个：完整队列操作与自定义音源管理",
+    ],
+    image: "aurocue-ai-radio.webp",
+    href: "#download",
+  },
+  {
+    version: "0.2.0",
+    date: "2026-12-14",
+    title: "自定义音源与搜索升级",
+    summary: "新增 LX 自定义源脚本系统与本地沙箱、宿主 HTTP 代理和源管理界面；搜索支持 provider 选择，Internet Archive 成为默认合法源；播放与下载链路修复。",
+    image: "aurocue-ai-radio.webp",
+    href: "#download",
+  },
   {
     version: "0.1.0",
     date: "2026-12-13",
@@ -253,7 +298,7 @@ export const updates = [
 export const faqs = [
   {
     q: "Aurocue 是什么？",
-    a: "本地优先的桌面 AI 音乐库。它管理本地文件、百度网盘和第三方音源，提供播放、歌词、榜单、AI 整理、AI 电台、问 AI 和 AI 歌单。不是在线流媒体，不托管音频。",
+    a: "本地优先的桌面 AI 音乐库。它管理你的本地音乐文件，提供播放、歌词、本地歌单、收藏和下载队列，并用 AI 做整理、发现、电台、歌单和播放控制；自定义 LX 音源脚本、声明式电台源和插件按需导入启用。不是在线流媒体，不托管音频。",
   },
   {
     q: "Aurocue 这个名字是什么意思？",
@@ -269,7 +314,7 @@ export const faqs = [
   },
   {
     q: "支持哪些系统？",
-    a: "macOS 11+（Apple Silicon）；Windows 10/11 64 位目前为 Beta，部分依赖网页登录的功能还需要实机验证。",
+    a: "macOS 11+（Apple Silicon）与 Windows 10/11 64 位（Beta）。另有实验性 iOS 工程，仅验证模拟器构建，暂不提供公开下载。",
   },
   {
     q: "为什么 macOS 提示“已损坏，无法打开”？",
@@ -277,23 +322,39 @@ export const faqs = [
   },
   {
     q: "会上传我的音乐吗？",
-    a: "不上传音频。AI 默认连接本机模型，只发送歌名、歌手、专辑、文件名和已有歌词片段；如果把模型地址改成云端服务，这些文本会发给该服务。百度网盘登录用内置浏览器，不读取、不保存 Cookie。",
+    a: "不上传音频。AI 默认连接本机模型，只发送歌名、歌手、专辑、文件名和已有歌词片段；如果把模型地址改成云端服务，这些文本会发给该服务。自定义 LX 源脚本只在本机沙箱执行，网络请求走宿主代理并受域名白名单与 SSRF 校验限制。",
   },
   {
     q: "AI 需要什么模型？",
     a: "AI 整理、问 AI、AI 歌单需要 OpenAI 兼容的模型服务；默认示例是本机 Unsloth Studio 的 Qwen4。AI 电台在 LLM 不可用时会回退本地导播。具体配置见文档。",
   },
   {
+    q: "默认安装包含百度网盘或网易云吗？",
+    a: "不包含。发布安装包默认是离线可用的本地音乐库，不内置百度网盘、网易云歌单同步、网易云榜单、Radio Browser 等第三方音乐服务插件，也不内置音源脚本、Token 或凭据；需要时请自行导入并启用，非官方合作，请遵守来源条款。",
+  },
+  {
     q: "支持哪些音源？",
-    a: "本地文件、百度网盘、第三方无损音源、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。第三方源不是官方合作，请遵守各自条款。",
+    a: "本地文件、Internet Archive 公开合法元数据，以及发布安装包启用的只读搜索元数据源（酷我、酷狗、QQ、网易云、咪咕等，只含搜索、歌词和封面）。在线曲目播放与下载需自行导入并启用声明了对应 musicUrl 的 LX 自定义源脚本；电台由声明式电台源配置驱动。",
   },
   {
     q: "能下载音乐吗？",
-    a: "可以对支持的第三方源执行下载，受源站额度和规则限制。Aurocue 不提供盗版内容，使用者需对下载和使用的内容拥有相应权利。",
+    a: "可通过已启用的自定义源脚本解析并下载支持的曲目，受源站规则限制。Aurocue 不提供盗版内容，使用者需对下载和使用的内容拥有相应权利。",
+  },
+  {
+    q: "插件和音源脚本安全吗？",
+    a: ".aurora-plugin 导入时会校验 manifest、plugin.wasm 的 SHA-256 与 Ed25519 签名，插件在 Extism WASM 沙箱中运行并受权限清单限制；LX 音源脚本在本地沙箱执行，网络请求经宿主代理，有域名白名单、SSRF 与重定向限制。仍建议只启用你信任来源的插件和脚本。",
+  },
+  {
+    q: "Windows 需要安装 FFmpeg 吗？",
+    a: "MP3、FLAC、AAC、WAV 等常见格式不需要。播放 DSF、APE、WavPack 或 CUE 分轨时需要本机 FFmpeg：可执行 winget install Gyan.FFmpeg，或把 ffmpeg.exe 放到 Aurocue.exe 同目录；未安装时应用会给出提示。",
   },
   {
     q: "MCP 是什么？怎么用？",
-    a: "在设置里开启 MCP 后，本机 AI 客户端可以通过 127.0.0.1 读取播放状态、点歌、控制播放、切页和截图。默认只监听本机；可设置 token。",
+    a: "在设置里开启 MCP 后，本机 AI 客户端可以通过 127.0.0.1 连接（默认端口 18937，支持 HTTP 与 stdio 桥接，token 可选），使用 38 个工具读取播放状态、点歌、增删移动重排队列、控制播放、切页、生成 AI 电台、管理自定义音源和截图。默认只监听本机，不暴露局域网。",
+  },
+  {
+    q: "多端配对是什么？",
+    a: "设置页的「多端配对（局域网）」支持设备配对、远程控制与手机播放电脑曲库。当前为 MVP，使用明文 HTTP，只适合家庭局域网，请不要暴露到公网。",
   },
   {
     q: "数据存在哪里？",
@@ -308,13 +369,16 @@ export const faqs = [
 export const facts = [
   "Aurocue（Aurora + Cue）是本地优先的桌面 AI 音乐库，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）。",
   "名字来自 Aurora（极光，也指黎明）+ Cue（演出里的提示、起播点），意为「给音乐库一个提示」。",
-  "支持本地文件、百度网盘、第三方无损音源、Radio Browser 直播电台，以及 Apple Music / 网易云 / ListenBrainz 榜单。",
+  "默认安装包是离线可用的本地音乐库，不内置第三方音乐服务插件或音源脚本；云盘、歌单同步、电台源和自定义音源脚本都需自行导入并启用。",
+  "本地管理 FLAC、MP3、M4A、AAC、WAV、AIFF；默认只读元数据源为 Internet Archive 与 LRCLIB 歌词，榜单为 Apple Music 与 ListenBrainz；发布安装包额外启用酷我、酷狗、QQ、网易云、咪咕等只读搜索元数据（不含音频直链）。",
+  "自定义 LX 音源脚本在本地沙箱运行，网络请求经宿主代理与域名白名单；插件中心支持校验签名与哈希的 .aurora-plugin 和 WASM 沙箱。",
   "AI 电台能按一句话场景生成台名、开场白、串词和曲目，默认用本机 Kokoro TTS 播报，并自动续批。",
-  "问 AI 只回答音乐相关问题，能读取曲库、解释歌词、找相似歌，并直接控制播放。",
-  "AI 整理使用本机 Unsloth / Qwen4 补全歌手、专辑、曲风、年代和介绍，确认后才写回标签。",
+  "问 AI 只回答音乐相关问题，能读取曲库、解释歌词、找相似歌，并直接控制播放、增删移动和重排队列。",
+  "AI 整理使用本机 Unsloth / Qwen4 补全歌手、专辑、曲风、年代和介绍；低置信度保留原值，本地文件默认写回标签并重命名，流媒体保留为建议。",
   "AI 歌单把一句话变成清单，库内自动匹配；缺失曲目进「待寻找」，下载后自动关联。",
   "音频文件不上传；使用本机模型时，文本数据不离开这台电脑。",
-  "内置 MCP 服务只监听 127.0.0.1，本机 AI 客户端可点歌、切页、调音量、生成电台和截图。",
+  "内置 MCP 服务只监听 127.0.0.1（默认端口 18937），提供 38 个工具，可点歌、管理队列、切页、生成电台、管理自定义音源和截图。",
+  "设置页提供局域网多端配对、远程控制与手机播放电脑曲库（MVP 明文 HTTP，仅限家庭局域网）。",
   "应用源代码私有；公开仓库只包含官网、下载产物和说明文档。",
-  "当前 macOS 安装包未签名、未公证，首次安装需要手动移除隔离标记。",
+  "macOS 与 Windows 安装包均未签名、未公证；Windows 安装包不内置 FFmpeg，DSF/APE/WavPack/CUE 需自备 FFmpeg。",
 ];

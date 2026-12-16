@@ -1,6 +1,6 @@
 # Aurocue
 
-本地优先的 AI 音乐库，面向 macOS 与 Windows。
+本地优先的 AI 音乐库，面向 macOS 与 Windows。当前版本 v0.3.0。
 
 [官网](https://aurocue.github.io/aurocue-site/) · [下载](https://aurocue.github.io/aurocue-site/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
 
@@ -21,12 +21,14 @@
 - **AI 整理**：本机 Qwen4 补全歌手、专辑、曲风、年代和介绍，确认后写回标签。
 - **AI 歌单**：一句话生成清单，库内匹配；缺失曲目进「待寻找」，下载后自动关联。
 - **品味引擎**：从播放、收藏、下载学习口味，在熟悉里掺新歌。
-- **MCP 控制**：本机 AI 客户端可以点歌、切页、调音量、生成电台和截图。
+- **MCP 控制**：本机 AI 客户端可点歌、管理队列、切页、生成电台、管理自定义音源和截图，共 38 个工具。
+- **插件与自定义音源**：插件中心支持校验签名与哈希的 `.aurora-plugin` 与 WASM 沙箱；自定义 LX 音源脚本、声明式电台源按需导入启用；设置页支持局域网多端配对。
 
 ## 平台
 
 - macOS 11+（Apple Silicon）；安装包未签名、未公证。
-- Windows 10/11 64 位（Beta）；部分依赖网页登录的功能尚未实机完整验证。
+- Windows 10/11 64 位（Beta）；安装包未签名，不内置 FFmpeg，DSF/APE/WavPack/CUE 需自备 FFmpeg。
+- 默认安装包是离线可用的本地音乐库，不内置百度网盘、网易云等第三方音乐服务插件或音源脚本；需要时请自行导入并启用。
 
 ## 本地开发
 

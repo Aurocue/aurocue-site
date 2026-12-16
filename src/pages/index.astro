@@ -18,7 +18,7 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
 const mcpCount = mcp.groups.reduce((sum, group) => sum + group.tools.length, 0);
 const mcpColumns = [
   [mcp.groups[0], mcp.groups[3]],
-  [mcp.groups[2]],
+  [mcp.groups[2], mcp.groups[6]],
   [mcp.groups[1], mcp.groups[4], mcp.groups[5]],
 ];
 const asset = (path: string) => `${base}${path}`;
@@ -214,10 +214,10 @@ const asset = (path: string) => `${base}${path}`;
       <div class="section-head">
         <div>
           <span class="kicker">SOURCES</span>
-          <h2>本地、网盘和第三方音源，放在一个库里</h2>
+          <h2>本地文件、自定义音源和插件，按需接入</h2>
         </div>
         <p>
-          第三方源不是官方合作；请遵守来源服务条款和当地版权法规。Aurocue 不托管音频。
+          默认是离线可用的本地音乐库；自定义音源脚本、电台源和插件都由你自行导入并启用。第三方源不是官方合作，Aurocue 不托管音频。
         </p>
       </div>
 
@@ -297,7 +297,7 @@ const asset = (path: string) => `${base}${path}`;
           <p>{downloads.windowsRequirements}</p>
           <span class="file">{downloads.windowsFile}</span>
           <a class="btn btn-ghost" href={downloads.windowsUrl} target="_blank" rel="noopener">{downloads.windowsLabel}</a>
-          <p class="note">SmartScreen 提示时选择「更多信息 → 仍要运行」。百度网盘等依赖网页登录的功能尚未在 Windows 实机完整验证。</p>
+          <p class="note">SmartScreen 提示时选择「更多信息 → 仍要运行」。常见格式无需 FFmpeg；DSF / APE / WavPack / CUE 需自备 FFmpeg。</p>
         </article>
       </div>
     </div>
@@ -314,13 +314,25 @@ const asset = (path: string) => `${base}${path}`;
       </div>
 
       <div class="update-card">
-        <img src={asset(`screenshots/${updates[0].image}`)} alt="Aurocue 首个公开版本 AI 电台截图" loading="lazy" width="2000" height="1278" />
+        <img src={asset(`screenshots/${updates[0].image}`)} alt="Aurocue AI 电台界面截图" loading="lazy" width="2000" height="1278" />
         <div>
           <time datetime={updates[0].date}>{updates[0].date} · v{updates[0].version}</time>
           <h3>{updates[0].title}</h3>
           <p>{updates[0].summary}</p>
+          {updates[0].highlights && (
+            <ul class="update-highlights">
+              {updates[0].highlights.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+          <a class="update-link" href={`${site.repo}/releases/tag/v${updates[0].version}`} target="_blank" rel="noopener">完整发布说明 →</a>
         </div>
       </div>
+
+      <ul class="update-history">
+        {updates.slice(1).map((item) => (
+          <li><b>v{item.version}</b><span>{item.date}</span>{item.title}</li>
+        ))}
+      </ul>
     </div>
   </section>
 
