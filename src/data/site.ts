@@ -1,6 +1,6 @@
 export const site = {
   name: "Aurocue",
-  url: "https://aurocue.github.io/aurocue-site/",
+  url: "https://aurocue.app/",
   repo: "https://github.com/aurocue/aurocue-site",
   org: "https://github.com/aurocue",
   title: "Aurocue — 为主播与门店做的 AI 音乐播放器｜一句话排歌开播",

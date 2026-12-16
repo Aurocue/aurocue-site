@@ -4,7 +4,7 @@ import { site, updates, downloads } from "../data/site";
 export const GET: APIRoute = () => {
   const lines: string[] = [];
   lines.push("# Aurocue 更新记录", "");
-  lines.push("> 完整文档索引请参见 [llms.txt](https://aurocue.github.io/aurocue-site/llms.txt)", "");
+  lines.push(`> 完整文档索引请参见 [llms.txt](${site.url}llms.txt)`, "");
   updates.forEach((item) => {
     lines.push(`## v${item.version} · ${item.title}`, "");
     lines.push(`${item.date}`, "", item.summary, "");

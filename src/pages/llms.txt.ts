@@ -28,8 +28,8 @@ export const GET: APIRoute = () => {
   lines.push("");
   lines.push("## 产品事实", "");
   facts.forEach((fact) => lines.push(`- ${fact}`));
-  lines.push("- 官网：https://aurocue.github.io/aurocue-site/");
-  lines.push("- 下载：https://aurocue.github.io/aurocue-site/#download");
+  lines.push(`- 官网：${site.url}`);
+  lines.push(`- 下载：${site.url}#download`);
   lines.push("- GitHub：https://github.com/aurocue");
   lines.push("- 许可：应用源码私有；官网仓库公开，仅含站点与发布产物。");
   lines.push("");
@@ -59,8 +59,8 @@ export const GET: APIRoute = () => {
     lines.push(`### ${item.q}`, "", item.a, "");
   });
   lines.push("## 页面索引", "");
-  lines.push("- [首页 Markdown](https://aurocue.github.io/aurocue-site/index.md)：完整产品介绍");
-  lines.push("- [更新记录 Markdown](https://aurocue.github.io/aurocue-site/updates.md)：版本与截图说明");
+  lines.push(`- [首页 Markdown](${site.url}index.md)：完整产品介绍`);
+  lines.push(`- [更新记录 Markdown](${site.url}updates.md)：版本与截图说明`);
   lines.push("- [GitHub 组织](https://github.com/aurocue)");
   lines.push("- [Release 下载](https://github.com/aurocue/aurocue-site/releases)");
   lines.push("");

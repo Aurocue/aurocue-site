@@ -2,7 +2,7 @@
 
 为主播和门店做的 AI 音乐播放器，面向 macOS 与 Windows。当前版本 v0.3.0。
 
-[官网](https://aurocue.github.io/aurocue-site/) · [下载](https://aurocue.github.io/aurocue-site/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
+[官网](https://aurocue.app/) · [下载](https://aurocue.app/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
 
 ![Aurocue AI 电台](public/screenshots/aurocue-ai-radio.webp)
 
@@ -38,7 +38,12 @@ bun run dev
 bun run build
 ```
 
-站点使用 Astro，构建产物在 `dist/`，通过 GitHub Actions 发布到 GitHub Pages。
+站点使用 Astro，构建产物在 `dist/`，通过 Wrangler 直接上传到 Cloudflare Pages（项目名 `aurocue`，自定义域名 https://aurocue.app/）：
+
+```bash
+bun run build
+npx wrangler pages deploy dist --project-name aurocue --branch main
+```
 
 ## 许可
 
