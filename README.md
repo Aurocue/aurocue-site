@@ -1,6 +1,6 @@
 # Aurocue
 
-本地优先的 AI 音乐库，面向 macOS 与 Windows。当前版本 v0.3.0。
+为主播和门店做的 AI 音乐播放器，面向 macOS 与 Windows。当前版本 v0.3.0。
 
 [官网](https://aurocue.github.io/aurocue-site/) · [下载](https://aurocue.github.io/aurocue-site/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
 

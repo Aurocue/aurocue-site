@@ -11,6 +11,7 @@ import {
   facts,
   entity,
   mcp,
+  audiences,
 } from "../data/site";
 
 export const GET: APIRoute = () => {
@@ -18,6 +19,18 @@ export const GET: APIRoute = () => {
   lines.push("# Aurocue", "");
   lines.push(`> ${site.tagline}。面向 macOS 与 Windows 的 AI 音乐播放器。`, "");
   lines.push("> 完整文档索引请参见 [llms.txt](https://aurocue.github.io/aurocue-site/llms.txt)", "");
+  lines.push("## 为谁而做", "");
+  lines.push("每天都要产生歌单、要选歌，这件事繁琐又耗时。Aurocue 只服务两类人：要连续开播的主播，和要全天营业的门店。", "");
+  audiences.forEach((item) => {
+    lines.push(`### ${item.label}：${item.title}`, "");
+    lines.push(item.pain, "");
+    lines.push(`适用场景：${item.scenes.join("、")}`, "");
+    lines.push("你可以说：", "");
+    item.prompts.forEach((prompt) => lines.push(`- ${prompt}`));
+    lines.push("");
+    item.points.forEach((point) => lines.push(`- ${point}`));
+    lines.push("");
+  });
   lines.push("## Aurocue 是什么", "");
   lines.push(entity.oneLiner, "");
   entity.definition.forEach((paragraph) => lines.push(paragraph, ""));

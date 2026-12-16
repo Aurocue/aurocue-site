@@ -12,6 +12,7 @@ import {
   faqs,
   entity,
   mcp,
+  audiences,
 } from "../data/site";
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
@@ -72,6 +73,42 @@ const asset = (path: string) => `${base}${path}`;
         </div>
         <div class="hero-badge"><i></i>AI 导播 · 本地 TTS</div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="who">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">WHO IT'S FOR</span>
+          <h2>为每天都要放歌的人做的</h2>
+        </div>
+        <p>每天都要产生歌单、要选歌，这件事繁琐又耗时。Aurocue 只服务两类人：要连续开播的主播，和要全天营业的门店。</p>
+      </div>
+
+      <div class="audience-grid">
+        {audiences.map((item, index) => (
+          <article class="audience-card">
+            <header>
+              <span class="audience-label">{item.label}</span>
+              <span class="audience-num">{String(index + 1).padStart(2, "0")}</span>
+            </header>
+            <h3>{item.title}</h3>
+            <p class="audience-pain">{item.pain}</p>
+            <div class="audience-scenes">
+              {item.scenes.map((scene) => <span>{scene}</span>)}
+            </div>
+            <div class="audience-prompt">
+              <span>你可以说</span>
+              {item.prompts.map((prompt) => <code>{prompt}</code>)}
+            </div>
+            <ul>
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+      <p class="audience-foot">共同点：不用再每天手动排歌。你定场景，AI 负责选歌、排节目和续播。</p>
     </div>
   </section>
 
@@ -243,10 +280,10 @@ const asset = (path: string) => `${base}${path}`;
       <div class="section-head">
         <div>
           <span class="kicker">WHY AUROCUE</span>
-          <h2>和普通播放器有什么不同</h2>
+          <h2>不是猜你喜欢，是听你的</h2>
         </div>
         <p>
-          普通播放器管理文件，在线流媒体提供曲库；Aurocue 管你已有的文件，再让 AI 参与整理、发现和播放。
+          普通播放器要你自己排歌，在线平台给你固定歌单循环；Aurocue 让 AI 按你的场景每天排新的，播完自动续批不重复。
         </p>
       </div>
 

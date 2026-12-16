@@ -1,10 +1,20 @@
 import type { APIRoute } from "astro";
-import { site, facts, features, faqs, downloads, entity, mcp } from "../data/site";
+import { site, facts, features, faqs, downloads, entity, mcp, audiences } from "../data/site";
 
 export const GET: APIRoute = () => {
   const lines: string[] = [];
   lines.push("# Aurocue", "");
   lines.push(`> ${entity.oneLiner}音频不上传；应用源代码私有。`, "");
+  lines.push("## 为谁而做", "");
+  lines.push("Aurocue 只服务两类人：要连续开播的主播，和要全天营业的门店。共同痛点是每天产生歌单、选歌繁琐又耗时。", "");
+  audiences.forEach((item) => {
+    lines.push(`### ${item.label}：${item.title}`, "");
+    lines.push(`- 痛点：${item.pain}`);
+    lines.push(`- 场景：${item.scenes.join("、")}`);
+    lines.push(`- 可以直接说：${item.prompts.join("；")}`);
+    item.points.forEach((point) => lines.push(`- ${point}`));
+    lines.push("");
+  });
   lines.push("## 一句话定义", "");
   lines.push(entity.oneLiner, "");
   lines.push("## 名字由来", "");
