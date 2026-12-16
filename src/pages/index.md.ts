@@ -16,7 +16,7 @@ import {
 export const GET: APIRoute = () => {
   const lines: string[] = [];
   lines.push("# Aurocue", "");
-  lines.push(`> ${site.tagline}。本地优先的 AI 音乐库，面向 macOS 与 Windows。`, "");
+  lines.push(`> ${site.tagline}。面向 macOS 与 Windows 的 AI 音乐播放器。`, "");
   lines.push("> 完整文档索引请参见 [llms.txt](https://aurocue.github.io/aurocue-site/llms.txt)", "");
   lines.push("## Aurocue 是什么", "");
   lines.push(entity.oneLiner, "");

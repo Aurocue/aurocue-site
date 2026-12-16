@@ -3,10 +3,10 @@ export const site = {
   url: "https://aurocue.github.io/aurocue-site/",
   repo: "https://github.com/aurocue/aurocue-site",
   org: "https://github.com/aurocue",
-  title: "Aurocue — 本地优先的 AI 音乐库｜AI 电台、AI 整理、问 AI",
+  title: "Aurocue — AI 音乐播放器｜想听什么说一声，AI 找歌排歌开播",
   description:
-    "Aurocue（Aurora + Cue）是本地优先的 AI 音乐库：AI 电台、问 AI、AI 整理标签、AI 歌单，管理本地音乐文件，支持自定义音源脚本与插件扩展。音频不上传，模型可跑在本机。macOS 与 Windows Beta 下载现已提供。",
-  tagline: "把音乐库交给 AI，音乐留在本机",
+    "Aurocue（Aurora + Cue）是 AI 音乐播放器：想听什么说一声，AI 替你找歌、排歌、开播；AI 电台、问 AI、AI 整理、AI 歌单，Claude、Cursor、Codex 等可通过 MCP 完全控制播放器。macOS 与 Windows Beta 下载现已提供。",
+  tagline: "想听什么，说一声；AI 替你找歌、排歌、开播",
   version: "0.3.0",
 };
 
@@ -40,9 +40,9 @@ export const entity = {
 
 export const hero = {
   eyebrow: "AUROCUE · AI 可完全控制的音乐播放器",
-  headline: "把音乐库交给 AI，音乐留在本机",
+  headline: "想听什么，说一声；AI 替你找歌、排歌、开播",
   subhead:
-    "AI 整理标签、生成电台和歌单，支持本地文件、自定义音源和插件扩展；音频不上传，模型可只跑本机。Claude、Cursor、Codex、豆包工作、WorkBuddy 等主流 AI 工具可通过 MCP 完全控制播放器。",
+    "不靠算法猜你喜欢。说一个场景、一种心情或一位歌手，AI 就在你的曲库里找歌、排队、生成一档电台；Claude、Cursor、Codex、豆包工作、WorkBuddy 等还能通过 MCP 直接接管播放。",
   nameNote: "Aurocue = Aurora（极光）+ Cue（提示）",
   note: "v0.3.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
 };

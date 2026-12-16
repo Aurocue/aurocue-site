@@ -289,9 +289,9 @@ a {
 
 .hero h1 {
   margin: 0;
-  max-width: 11em;
+  max-width: 13em;
   font-family: var(--serif);
-  font-size: clamp(42px, 5.1vw, 72px);
+  font-size: clamp(40px, 4.5vw, 60px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -300,6 +300,8 @@ a {
 
 .hero h1 span {
   display: block;
+  font-size: 0.76em;
+  line-height: 1.16;
   background: linear-gradient(100deg, #fff 8%, #d9ff8a 42%, #6ff0d8 76%, #b9a7ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
