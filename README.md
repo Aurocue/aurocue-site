@@ -1,6 +1,8 @@
 # Aurocue
 
-为主播和门店做的 AI 音乐播放器，面向 macOS 与 Windows。当前版本 v0.3.0。
+**想听什么，说一声；AI 替你找歌、排歌、开播。**
+
+Aurocue 是为主播和门店做的 AI 音乐播放器，面向 macOS 与 Windows（当前版本 v0.3.0）。每天要开播几小时、或是开门营业一整天，不用再手动排歌、选歌——说一句场景或心情，AI 就选歌、排节目、生成一档电台，播完自动续下一批，并排除已经播过的歌。
 
 官方网址：**https://aurocue.app/** · [官网下载](https://aurocue.app/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
 
@@ -10,47 +12,60 @@
 
 官网地址：https://aurocue.app/
 
-官网就是本仓库 `src/` 下的 Astro 静态站：包含产品介绍、AI 能力与 MCP 工具清单、真实界面截图、FAQ、下载入口和更新记录。官网通过 Cloudflare Pages 发布；macOS 与 Windows 安装包、SHA256 校验值发布在本仓库的 [Releases](https://github.com/aurocue/aurocue-site/releases) 页面。
+官网即本仓库 `src/` 下的 Astro 静态站，包含产品介绍、AI 能力与 MCP 工具清单、真实界面截图、FAQ、下载入口和更新记录；通过 Cloudflare Pages 发布。macOS 与 Windows 安装包、SHA256 校验值发布在本仓库的 [Releases](https://github.com/aurocue/aurocue-site/releases) 页面。
+
+## 为谁而做
+
+- **主播**：语音聊天、情感电台、才艺直播、带货直播、无人直播——开场、聊天、带货环节氛围不同，说一句就能换一批歌；一档节目快播完自动续播并排除已播，不用每天重新排。
+- **门店**：理发店、咖啡厅、餐厅 / 小酒馆、服装店、美甲 / 美容、健身房、台球厅、花店 / 书店、奶茶 / 烘焙店、足疗 / SPA、宠物店、便利店 / 超市、网吧 / 桌游吧、酒店大堂 / 共享办公、汽车展厅 / 售楼处——按早午晚、天气或节日生成节目，全天不重样，店员只要会说一句话。
+
+## AI 能力
+
+- **AI 电台**：输入「今晚温柔聊天局，少点快歌」这种场景，生成台名、开场白、串词和整场曲目并直接开播；默认本机 Kokoro TTS 播报，可切 Azure / ElevenLabs；快播完自动续下一批，排除已播曲目。
+- **问 AI**：只聊音乐的侧边助手，能读曲库、解释歌词和编曲、找相似歌，并直接控制播放、增删移动和重排队列。
+- **AI 整理**：连接本机 Qwen4 补全歌手、专辑、曲风、年代和一句话介绍；低置信度保留原值，本地文件默认写回标签并重命名，流媒体保留为建议。
+- **AI 歌单**：一句话生成播放清单，库内自动匹配；缺失曲目进「待寻找」，下载后自动关联回歌单。
+- **品味引擎**：你定方向，AI 按播放与收藏口味找没听过的歌，而不是被动等平台推荐。
+- **MCP 控制**：内置 MCP 服务只监听 `127.0.0.1`（默认端口 18937），共 38 个工具，可点歌、管理队列、切页、生成电台、管理自定义音源、截图。Claude、Cursor、Codex、豆包工作、WorkBuddy、Trae、Qoder、Cherry Studio 等客户端都能接入并接管播放器。
+
+## 插件自由扩展
+
+Aurocue 支持插件自由扩展：提供开放插件机制（带签名校验与 WASM 沙箱的 `.aurora-plugin`）、自定义 LX 音源脚本与声明式电台源。任何人都可以按自己的爱好、直播或门店场景编写插件，实现自己想要的音源、工具和玩法。
+
+如果需要寻找插件，可以在 GitHub 搜索我们的播放器名称 **`aurocue`**，即可找到社区分享的插件与扩展。
+
+## 平台与安装
+
+- **macOS**：macOS 11+，Apple Silicon（arm64）；安装包未签名、未公证，首次打开提示「已损坏」时执行 `sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app`。
+- **Windows**：Windows 10/11 64 位（Beta）；安装包未签名，SmartScreen 提示时选择「更多信息 → 仍要运行」。常见格式无需 FFmpeg，DSF / APE / WavPack / CUE 分轨需自备 FFmpeg。
+- **iOS / Android**：正在研发中。
+
+安装包和校验值统一在 [Releases](https://github.com/aurocue/aurocue-site/releases) 下载，详细说明见 [安装文档](docs/install.md)。
 
 ## 这个仓库是什么
 
 本仓库只包含 Aurocue 官网、下载产物和公开说明，**不包含应用源代码**。应用源代码私有。
 
-- 官网源码（Astro 静态站）
+- 官网源码（Astro 静态站，`src/`）
 - Release 安装包与校验值
-- 安装、MCP、FAQ 文档
+- 安装、MCP、FAQ 文档（`docs/`）
 
-## AI 能力
-
-- **AI 电台**：一句话生成台名、开场白、串词和曲目，本地 TTS 播报，自动续批。
-- **问 AI**：只聊音乐的侧边助手，能读曲库、解释歌词、找相似歌，并直接控制播放。
-- **AI 整理**：本机 Qwen4 补全歌手、专辑、曲风、年代和介绍，确认后写回标签。
-- **AI 歌单**：一句话生成清单，库内匹配；缺失曲目进「待寻找」，下载后自动关联。
-- **品味引擎**：你定方向，AI 按播放与收藏口味找没听过的歌。
-- **MCP 控制**：本机 AI 客户端可点歌、管理队列、切页、生成电台、管理自定义音源和截图，共 38 个工具。
-- **插件与自定义音源**：插件中心支持校验签名与哈希的 `.aurora-plugin` 与 WASM 沙箱；自定义 LX 音源脚本、声明式电台源按需导入启用；设置页支持局域网多端配对。
-
-## 平台
-
-- macOS 11+（Apple Silicon）；安装包未签名、未公证。
-- Windows 10/11 64 位（Beta）；安装包未签名，不内置 FFmpeg，DSF/APE/WavPack/CUE 需自备 FFmpeg。
-- 默认安装包是离线可用的本地音乐库，不内置百度网盘、网易云等第三方音乐服务插件或音源脚本；需要时请自行导入并启用。
-
-## 本地开发
+## 本地开发与部署
 
 ```bash
 bun install
-bun run dev
-bun run build
+bun run dev    # 本地开发
+bun run build  # 构建静态站到 dist/
 ```
 
-站点使用 Astro，构建产物在 `dist/`，通过 Wrangler 直接上传到 Cloudflare Pages（项目名 `aurocue`，自定义域名 https://aurocue.app/）：
+站点使用 Astro，构建产物通过 Wrangler 直接上传到 Cloudflare Pages（项目名 `aurocue`，自定义域名 https://aurocue.app/）：
 
 ```bash
 bun run build
 npx wrangler pages deploy dist --project-name aurocue --branch main
 ```
 
-## 许可
+## 许可与说明
 
-应用源代码私有；本仓库中的官网内容与发布产物归 Aurocue 所有，未经许可不得再分发。第三方商标与数据归各自权利人所有。
+- 应用源代码私有；本仓库中的官网内容与发布产物归 Aurocue 所有，未经许可不得再分发。
+- Aurocue 不托管音频；第三方音源、榜单、歌词、商标与数据归各自权利人所有，使用请遵守来源条款和当地版权法规。
