@@ -8,8 +8,7 @@ export const site = {
     "Aurocue（Aurora + Cue）是全平台 AI 音乐播放器，支持 macOS、Windows、iOS 与 Android（移动端正在研发中，即将推出）：说一句场景或心情，AI 替你选歌、排节目、生成电台，播完自动续批不重复；目前重点服务需要长时间连续放歌的主播和门店。也能通过 MCP 让 Claude、Cursor、Codex 等接管播放。macOS 与 Windows Beta 下载现已提供。",
   tagline: "想听什么，说一声；AI 替你找歌、排歌、开播",
   vision: "让任何人、在任何场景，说一句想听什么，就能听到合适的音乐。",
-  setupPrompt:
-    "请阅读 https://aurocue.app/install-wizard.md ，按向导一步步帮我安装并配置 Aurocue：解决系统权限，配置本地音乐目录和 AI 接口，并去 GitHub 搜索社区插件让我选择安装。",
+  setupPrompt: "请按 https://aurocue.app/install-wizard.md 里的安装流程执行。",
   setupUrl: "https://aurocue.app/install-wizard.md",
   version: "0.3.0",
 };
@@ -387,7 +386,7 @@ export const faqs = [
   },
   {
     q: "安装后没有歌、不会配置怎么办？",
-    a: "把官网首页的一句话安装提示复制给能读写本机或连接 MCP 的 AI 助手：它会读取 https://aurocue.app/install-wizard.md，按向导一步步解决系统权限，通过 MCP 询问并配置本地音乐目录、要不要装插件、用哪个 AI 接口，并帮你完成验证。也可以自己打开这份安装向导照着做。",
+    a: "把官网首屏的一句话安装提示「请按 https://aurocue.app/install-wizard.md 里的安装流程执行。」复制给能读写本机或连接 MCP 的 AI 助手。它会读取向导、解决系统权限，通过 MCP 询问并配置本地音乐目录、要不要装插件、用哪个 AI 接口，并帮你验证。也可以自己打开这份安装向导照着做。",
   },
   {
     q: "社区插件是官方的吗？",

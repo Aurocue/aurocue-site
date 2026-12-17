@@ -6,7 +6,7 @@
 
 复制官网首页的安装提示发给能读写本机或连接 MCP 的 AI 助手，它会读取安装向导 https://aurocue.app/install-wizard.md，按步骤解决 macOS 权限问题，通过 MCP 询问并配置本地音乐目录、AI 接口和社区插件，再验证结果：
 
-> 请阅读 https://aurocue.app/install-wizard.md ，按向导一步步帮我安装并配置 Aurocue：解决系统权限，配置本地音乐目录和 AI 接口，并去 GitHub 搜索社区插件让我选择安装。
+> 请按 https://aurocue.app/install-wizard.md 里的安装流程执行。
 
 ## macOS
 

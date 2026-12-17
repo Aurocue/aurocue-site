@@ -356,18 +356,63 @@ a {
   font-size: 10.5px;
 }
 
-.hero-wizard {
-  margin: 10px 0 0;
-  font-size: 12px;
+.hero-setup {
+  max-width: 560px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid rgba(201, 255, 77, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(150deg, rgba(201, 255, 77, 0.07), rgba(255, 255, 255, 0.015));
 }
 
-.hero-wizard a {
+.hero-setup-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 9px;
   color: rgba(201, 255, 77, 0.85);
-  border-bottom: 1px dashed rgba(201, 255, 77, 0.35);
-  padding-bottom: 2px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.hero-wizard a:hover {
+.hero-setup-head span:last-child {
+  color: var(--faint);
+  letter-spacing: 0.04em;
+}
+
+.hero-setup-prompt {
+  position: relative;
+  padding: 12px 74px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(7, 7, 11, 0.68);
+}
+
+.hero-setup-prompt code {
+  display: block;
+  color: rgba(244, 244, 247, 0.9);
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.hero-setup-note {
+  margin: 9px 0 0;
+  color: var(--faint);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.hero-setup-note a {
+  color: rgba(201, 255, 77, 0.85);
+}
+
+.hero-setup-note a:hover {
   color: var(--acid);
 }
 
@@ -1156,22 +1201,41 @@ td.acid {
   box-shadow: 0 26px 80px rgba(0, 0, 0, 0.35);
 }
 
-.setup-prompt {
-  position: relative;
-  padding: 18px 82px 18px 18px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: rgba(7, 7, 11, 0.72);
+.setup-steps {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.setup-prompt code {
-  display: block;
-  color: rgba(244, 244, 247, 0.88);
+.setup-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.setup-step-num {
+  flex: none;
+  padding-top: 2px;
+  color: rgba(201, 255, 77, 0.65);
   font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.85;
-  white-space: pre-wrap;
-  word-break: break-word;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.setup-steps b {
+  display: block;
+  margin-bottom: 3px;
+  color: rgba(244, 244, 247, 0.88);
+  font-size: 13px;
+}
+
+.setup-steps div span {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.75;
 }
 
 .copy-btn {
@@ -1716,13 +1780,17 @@ details a {
     padding: 16px;
   }
 
-  .setup-prompt {
-    padding: 16px;
+  .hero-setup {
+    padding: 12px;
+  }
+
+  .hero-setup-prompt {
+    padding: 12px;
   }
 
   .copy-btn {
     position: static;
-    margin-top: 12px;
+    margin-top: 10px;
     width: 100%;
   }
 
