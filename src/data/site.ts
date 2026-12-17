@@ -3,9 +3,9 @@ export const site = {
   url: "https://aurocue.app/",
   repo: "https://github.com/aurocue/aurocue-site",
   org: "https://github.com/aurocue",
-  title: "Aurocue — AI 音乐播放器｜想听什么，说一声，AI 替你排歌开播",
+  title: "Aurocue — 全平台 AI 音乐播放器｜想听什么，说一声，AI 替你排歌开播",
   description:
-    "Aurocue（Aurora + Cue）是运行在 macOS 与 Windows 上的 AI 音乐播放器：说一句场景或心情，AI 替你选歌、排节目、生成电台，播完自动续批不重复；目前重点服务需要长时间连续放歌的主播和门店。也能通过 MCP 让 Claude、Cursor、Codex 等接管播放。macOS 与 Windows Beta 下载现已提供。",
+    "Aurocue（Aurora + Cue）是全平台 AI 音乐播放器，支持 macOS、Windows、iOS 与 Android（移动端正在研发中，即将推出）：说一句场景或心情，AI 替你选歌、排节目、生成电台，播完自动续批不重复；目前重点服务需要长时间连续放歌的主播和门店。也能通过 MCP 让 Claude、Cursor、Codex 等接管播放。macOS 与 Windows Beta 下载现已提供。",
   tagline: "想听什么，说一声；AI 替你找歌、排歌、开播",
   vision: "让任何人、在任何场景，说一句想听什么，就能听到合适的音乐。",
   version: "0.3.0",
@@ -17,9 +17,9 @@ export const site = {
  */
 export const entity = {
   oneLiner:
-    "Aurocue（Aurora + Cue）是运行在 macOS 与 Windows 上的 AI 音乐播放器：说一句场景或心情，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播；也能管理本地曲库，并按需接入自定义音源与插件。目前重点服务需要长时间连续放歌的主播和门店。",
+    "Aurocue（Aurora + Cue）是全平台 AI 音乐播放器，支持 macOS、Windows、iOS 与 Android（移动端正在研发中，即将推出）：说一句场景或心情，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播；也能管理本地曲库，并按需接入自定义音源与插件。目前重点服务需要长时间连续放歌的主播和门店。",
   definition: [
-    "Aurocue 是运行在 macOS 与 Windows 上的 AI 音乐播放器，面向任何想让音乐更省心的人：不管是开播几小时、营业一整天，还是自己听歌、聚会或健身，它解决的都是每天产生歌单、选歌繁琐又耗时的问题——说一句场景、心情或节目方向，AI 会选歌、排好节目、写好串词并开播。目前重点服务主播和门店这两类需要长时间连续放歌的人。",
+    "Aurocue 是全平台 AI 音乐播放器，覆盖 macOS、Windows、iOS 与 Android（iOS / Android 端正在研发中，即将推出），面向任何想让音乐更省心的人：不管是开播几小时、营业一整天，还是自己听歌、聚会或健身，它解决的都是每天产生歌单、选歌繁琐又耗时的问题——说一句场景、心情或节目方向，AI 会选歌、排好节目、写好串词并开播。目前重点服务主播和门店这两类需要长时间连续放歌的人。",
     "除 AI 电台外，它还能通过「问 AI」点歌、切歌、增删和重排队列，用 AI 歌单按场景生成清单、用 AI 整理补全缺失标签；AI 依据本地曲库工作，曲库来自你自己的文件、自定义音源脚本与插件。音频不上传，模型可以只跑在本机。",
     "它不是在线流媒体，也不托管音频；当前版本 0.3.0，可直接下载体验。应用源代码私有，公开仓库只包含官网、下载产物和说明文档。",
   ],
@@ -40,12 +40,12 @@ export const entity = {
 };
 
 export const hero = {
-  eyebrow: "AUROCUE · AI 音乐播放器",
+  eyebrow: "AUROCUE · 全平台 AI 音乐播放器",
   headline: "想听什么，说一声；AI 替你找歌、排歌、开播",
   subhead:
-    "说一句场景、心情或想要的氛围，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播——开播和开店尤其省心。Claude、Cursor、Codex、豆包工作、WorkBuddy 等还能通过 MCP 接管播放。",
+    "全平台支持 macOS、Windows、iOS 与 Android（移动端正在研发中）。说一句场景、心情或想要的氛围，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播——开播和开店尤其省心；Claude、Cursor、Codex、豆包工作、WorkBuddy 等还能通过 MCP 接管播放。",
   nameNote: "Aurocue = Aurora（极光）+ Cue（提示）",
-  note: "v0.3.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
+  note: "v0.3.0 · 全平台支持：macOS / Windows / iOS / Android（移动端研发中） · macOS 安装包未签名，首次安装需手动放行",
 };
 
 export const audiences = [
@@ -342,7 +342,7 @@ export const updates: Array<{
 export const faqs = [
   {
     q: "Aurocue 是什么？",
-    a: "运行在 macOS 与 Windows 上的 AI 音乐播放器，面向任何想让音乐更省心的人。说一句场景或心情，AI 选歌、排节目、生成 AI 电台，播完自动续批不重复；也能问 AI 点歌、切歌和改队列，并管理本地音乐文件。目前重点服务需要长时间连续放歌的主播和门店。不是在线流媒体，不托管音频。",
+    a: "全平台 AI 音乐播放器，支持 macOS、Windows、iOS 与 Android（移动端正在研发中，即将推出），面向任何想让音乐更省心的人。说一句场景或心情，AI 选歌、排节目、生成 AI 电台，播完自动续批不重复；也能问 AI 点歌、切歌和改队列，并管理本地音乐文件。目前重点服务需要长时间连续放歌的主播和门店。不是在线流媒体，不托管音频。",
   },
   {
     q: "直播或门店整天放歌，怎么避免重复和单调？",
@@ -366,7 +366,7 @@ export const faqs = [
   },
   {
     q: "支持哪些系统？",
-    a: "macOS 11+（Apple Silicon）与 Windows 10/11 64 位（Beta）。iOS 与 Android 端正在研发中，暂未提供公开下载。",
+    a: "全平台支持 macOS、Windows、iOS 与 Android。目前 macOS 11+（Apple Silicon）与 Windows 10/11 64 位（Beta）已提供公开下载；iOS 与 Android 端正在研发中，即将推出，暂未开放公开下载。",
   },
   {
     q: "为什么 macOS 提示“已损坏，无法打开”？",
@@ -419,7 +419,7 @@ export const faqs = [
 ];
 
 export const facts = [
-  "Aurocue（Aurora + Cue）是运行在 macOS 与 Windows 上的桌面 AI 音乐播放器，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）；目前重点服务需要长时间连续放歌的主播和门店。",
+  "Aurocue（Aurora + Cue）是全平台 AI 音乐播放器，支持 macOS、Windows、iOS 与 Android（iOS / Android 端正在研发中，即将推出）；当前 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）已提供公开下载，目前重点服务需要长时间连续放歌的主播和门店。",
   "重点场景：主播开播几小时、门店全天营业需要持续放歌；每天手动排歌和选歌耗时，平台歌单循环又容易让听众和客人觉得单调。",
   "典型用法：说一句「今晚温柔聊天局」或「周六下午的咖啡店」，AI 生成台名、开场白、串词和整场曲目；一档快播完自动续批并排除已播曲目。",
   "AI 由用户主动指挥，不是被动推荐：可以随时说场景换方向，让问 AI 点歌、切歌、改队列，或用自然语言让 AI 歌单按场景生成清单。",
@@ -435,7 +435,7 @@ export const facts = [
   "音频文件不上传；使用本机模型时，文本数据不离开这台电脑。",
   "内置 MCP 服务只监听 127.0.0.1（默认端口 18937），提供 38 个工具，可点歌、管理队列、切页、生成电台、管理自定义音源和截图。",
   "设置页提供局域网多端配对、远程控制与手机播放电脑曲库（MVP 明文 HTTP，仅限家庭局域网）。",
-  "iOS 与 Android 客户端正在研发中，暂未提供公开下载。",
+  "iOS 与 Android 客户端正在研发中，即将推出，届时 Aurocue 将覆盖 macOS、Windows、iOS 与 Android 全平台。",
   "应用源代码私有；公开仓库只包含官网、下载产物和说明文档。",
   "macOS 与 Windows 安装包均未签名、未公证；Windows 安装包不内置 FFmpeg，DSF/APE/WavPack/CUE 需自备 FFmpeg。",
 ];

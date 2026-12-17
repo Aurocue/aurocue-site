@@ -77,6 +77,7 @@ export const GET: APIRoute = () => {
   lines.push("");
   lines.push("## 下载与安装", "");
   lines.push(`当前版本：v${downloads.version}`, "");
+  lines.push("- 全平台支持：macOS、Windows、iOS 与 Android（iOS / Android 端正在研发中，即将推出）。", "");
   lines.push(`- [所有版本](${downloads.allUrl})`);
   lines.push(`- [SHA256SUMS](${downloads.checksumUrl})`);
   lines.push(`- macOS：${downloads.macosRequirements}。文件：\`${downloads.macosFile}\``);

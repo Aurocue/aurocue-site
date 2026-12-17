@@ -50,6 +50,7 @@ export const GET: APIRoute = () => {
   lines.push(mcp.note, "");
   lines.push("## 下载与安装", "");
   lines.push(`- 当前版本：v${downloads.version}`);
+  lines.push("- 全平台支持：macOS、Windows、iOS 与 Android（iOS / Android 端正在研发中，即将推出）。");
   lines.push(`- macOS：macOS 11+（Apple Silicon），DMG，未签名、未公证。`);
   lines.push(`- Windows：Windows 10/11 x64（Beta），NSIS，未签名。`);
   lines.push(`- 所有版本：${downloads.allUrl}`);

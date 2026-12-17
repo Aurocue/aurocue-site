@@ -4,7 +4,7 @@
 
 **愿景：让任何人、在任何场景，说一句想听什么，就能听到合适的音乐。**
 
-Aurocue 是面向 macOS 与 Windows 的 AI 音乐播放器（当前版本 v0.3.0）。说一句场景或心情，AI 就选歌、排节目、生成一档电台，播完自动续下一批，并排除已经播过的歌。目前重点服务需要长时间连续放歌的主播和门店——每天要开播几小时、或是开门营业一整天，都不用再手动排歌、选歌。
+Aurocue 是全平台 AI 音乐播放器，支持 macOS、Windows、iOS 与 Android（当前版本 v0.3.0；macOS 与 Windows 已提供下载，iOS / Android 端正在研发中，即将推出）。说一句场景或心情，AI 就选歌、排节目、生成一档电台，播完自动续下一批，并排除已经播过的歌。目前重点服务需要长时间连续放歌的主播和门店——每天要开播几小时、或是开门营业一整天，都不用再手动排歌、选歌。
 
 官方网址：**https://aurocue.app/** · [官网下载](https://aurocue.app/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
 
@@ -40,7 +40,7 @@ Aurocue 支持插件自由扩展：提供开放插件机制（带签名校验与
 
 - **macOS**：macOS 11+，Apple Silicon（arm64）；安装包未签名、未公证，首次打开提示「已损坏」时执行 `sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app`。
 - **Windows**：Windows 10/11 64 位（Beta）；安装包未签名，SmartScreen 提示时选择「更多信息 → 仍要运行」。常见格式无需 FFmpeg，DSF / APE / WavPack / CUE 分轨需自备 FFmpeg。
-- **iOS / Android**：正在研发中。
+- **iOS / Android**：正在研发中，即将推出。
 
 安装包和校验值统一在 [Releases](https://github.com/aurocue/aurocue-site/releases) 下载，详细说明见 [安装文档](docs/install.md)。
 
