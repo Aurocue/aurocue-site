@@ -107,9 +107,14 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
 
 如果用户要：
 
-1. 在 GitHub 搜索 `aurocue plugins`、`aurocue plugin`、`aurocue 电台源`、`aurocue lx 音源` 等关键词，也可查 `https://api.github.com/search/repositories?q=aurocue+plugin`；查看仓库 README、Releases 和插件文件。
-2. 把找到的插件列成清单给用户：名称、来源仓库、用途、安装方式（`.aurora-plugin` / `*.radiosource.json` / 声明式电台源 JSON / LX 自定义源脚本）、需要的权限或外部账号、非官方与失效风险。**不要写「官方支持某平台」**；找到什么就如实说什么，找不到就告诉用户目前没找到可用的。
-3. 让用户明确选要装哪些。用户没选的不装；安装前再次展示来源和权限。
+1. 在 GitHub 搜索 `aurocue plugins`、`aurocue plugin`、`aurocue 电台源`、`aurocue lx 音源` 等关键词，也可查 `https://api.github.com/search/repositories?q=aurocue+plugin`；查看仓库 README、Releases 和插件文件。优先查看社区仓库 `https://github.com/aurocue-community/aurocue-plugins` 的 README 与 Releases（这是社区匿名维护的仓库，不是官方仓库，内容可能增删或失效）。
+2. 目前该社区仓库 Releases 里实际提供过三类 `.aurora-plugin`（是否还能找到、版本和可用性以仓库当时页面为准，不要承诺长期可用）：
+   - **音乐平台搜索/播放插件**：例如仓库里的 `audius-search.aurora-plugin`（Audius 社区搜索，第三方公开曲目元数据；搜索只返回元数据，播放由宿主校验域名并代理音频流）。
+   - **云盘插件**：例如 `webdav-drive.aurora-plugin`（WebDAV 云盘；需要用户自己提供 WebDAV 地址、账号和密码/应用密码，当前只支持索引同步，宿主会拦截内网/回环地址）。
+   - **歌单同步插件**：例如 `netease-playlist.aurora-plugin`（网易云歌单同步（社区）；通过打开扫码登录链接在浏览器用网易云音乐 App 登录，只同步歌单曲目元数据到本地歌单/待寻找，不读取音频地址、不下载音频）。
+   仓库里也可能有 `radio-browser.radiosource.json`、`radio-browser-zh.radiosource.json`（声明式电台源 JSON）和 `light-source.js`（LX 自定义源脚本）；查看 README 确认实际文件名、版本和说明。
+3. 把找到的插件列成清单给用户：名称、来源仓库、版本、用途、安装方式（`.aurora-plugin` / `*.radiosource.json` / 声明式电台源 JSON / LX 自定义源脚本）、需要的权限（网络白名单、密钥、KV、播放/下载、云盘或歌单同步能力）、需要的外部账号或服务器（如 WebDAV、网易云账号）以及非官方与失效风险。社区 `.aurora-plugin` 通常显示为「第三方未验证」并带公钥指纹，安装前让用户核对来源和权限。**不要写「官方支持某平台」**；找到什么就如实说什么，找不到就告诉用户目前没找到可用的。
+4. 让用户明确选要装哪些。用户没选的不装；安装前再次展示来源、版本、权限清单与未验证第三方提示。
 
 按插件类型安装：
 
@@ -175,4 +180,6 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
 - **扫描到 0 首**：目录路径不对、目录里没有支持的音频文件，或 macOS 未授权该文件夹。先确认路径和文件，再检查「系统设置 → 隐私与安全性 → 文件与文件夹 / 完全磁盘访问权限」。
 - **AI 检测不通**：确认 Base URL 以 `/v1` 或服务实际路径结尾，模型名是服务端提供的 ID，本机服务已启动；云端服务确认 Key 有效且有额度。
 - **插件装不上**：`.aurora-plugin` 需要有效签名与正确的包结构；声明式电台源 JSON 需要 `schemaVersion: 1`；LX 脚本需要以 `/**` 或 `/*!` 开头。把具体错误原文告诉用户；不确定的插件不要强行启用。
-- **社区插件找不到**：GitHub 搜索 `aurocue` 或在 Issues / Discussions 里问；安装向导不承诺某个平台一定有插件。
+- **社区插件找不到**：GitHub 搜索 `aurocue`，查看 `aurocue-community/aurocue-plugins` 的 README 与 Releases，或在 Issues / Discussions 里问；仓库内容可能变化，安装向导不承诺某个平台一定有插件或长期可用。
+- **WebDAV 云盘连不上**：确认地址是 WebDAV 根路径且公网可访问（当前宿主代理会拦截局域网/回环地址），账号密码/应用密码正确；同步只写元数据索引，播放首次会缓存到本地。
+- **网易云歌单同步登录**：点「打开登录窗口」后，把状态里给出的 `https://music.163.com/login?codekey=...` 链接在浏览器打开并用网易云音乐 App 扫码，然后回到对话框点「刷新状态」；登录 Cookie 只存在系统钥匙串。若提示二维码过期，重新点一次打开登录窗口。
