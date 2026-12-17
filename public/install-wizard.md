@@ -111,6 +111,8 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
 
 1. **去哪里找插件 / 搜索关键词**：在 GitHub 搜索 `aurocue plugins`、`aurocue plugin`，或按类型搜索：
    - 音乐搜索：`aurocue 音乐搜索`、`aurocue 酷我`、`aurocue 网易云`、`aurocue audius`
+   - 歌词：`aurocue 歌词`、`aurocue lrclib`
+   - 榜单：`aurocue 榜单`、`aurocue charts`
    - 音源格式：`aurocue lx 音源`、`aurocue source-converter`
    - 电台源：`aurocue 电台源`、`aurocue radio`
    - 云盘：`aurocue 云盘`、`aurocue webdav`
@@ -118,6 +120,8 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
    社区仓库：`https://github.com/aurocue-community/aurocue-plugins`（README 与 Releases 里列出插件包下载 URL；社区匿名维护、非官方，内容可能增删或失效）。
 2. **可以安装的插件类型**（版本与可用性以仓库 README / Releases 为准，不要承诺长期可用）：
    - **音乐搜索（`metadata-provider`）**：只检索曲目元数据，不返回音频地址。例：`kuwo-search`（酷我音乐）、`netease-search`（网易云音乐）、`audius-search`（Audius 社区搜索）。安装启用后搜索页来源筛选会出现对应来源；酷我/网易云搜索结果的播放需配合已启用的音源脚本/插件（`playbackSource` 分别为 `kw` / `wy`）。
+   - **歌词（`metadata-provider`，`metadataCapabilities: ["lyrics"]`）**：例：`lrclib`（LRCLIB 公开歌词库）。安装启用后，播放页自动补歌词/手动重试会按歌名/歌手/专辑/时长匹配歌词并写入本地曲库；只返回歌词文本，不含音频地址。
+   - **榜单（`chart-provider`）**：例：`apple-charts`（Apple Music 中国/美国/英国/日本每日榜）、`listenbrainz-charts`（ListenBrainz 全球周/月/年/全时段榜）。安装启用后排行榜页会出现对应来源；只读取排名元数据并匹配本地曲库，不提供试听或音频地址。
    - **音源格式（`source-converter`）**：`lx-source`（LX 音源插件，`sourceFormats: ["lx"]`）——**必须先安装并启用它，才能在「音源」页导入和启用 LX 格式音源（`/** @name ... */` JS 脚本）**。用户也可以自己写 `source-converter` 插件把自定义格式转换为原生 JSON 音源。
    - **原生声明式 JSON 音源（不需要插件）**：完全兼容 Aurocue 原生格式的音源文件可直接在「音源」页导入：`schemaVersion: 1`、`kind: "aurora-source"`，声明 `musicUrlSources`、`network` 域名白名单、`request` 请求模板和 `response.url` JSONPath。
    - **电台源（`radio-source` 声明式 JSON）**：例：`community.radio-browser`、`community.radio-browser-zh`。通过「导入配置」粘贴 `schemaVersion: 1` 的电台源 JSON，校验后自动启用；不含 Token/Cookie/音频直链。
@@ -133,7 +137,7 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
 4. 把要装的插件列成清单给用户：名称、来源、版本、用途、需要的权限（网络白名单、密钥、KV、播放/下载、云盘/歌单同步/格式转换能力）、需要的外部账号或服务器以及非官方与失效风险。社区插件会显示为「第三方未验证」并带公钥指纹，安装前让用户核对来源和权限。**不要写「官方支持某平台」**；找到什么就如实说什么，找不到就告诉用户目前没找到可用的。
 5. 让用户明确选要装哪些。用户没选的不装；安装前再次展示来源、版本、权限清单与未验证第三方提示。
 
-装完后可以用 `aurora_ui_exec` 调用 `plugin_list` 列出现有插件，确认名称、版本、启用状态；用 `metadata_providers` / `radio_sources` / `source_list` 核对对应能力是否出现；如有问题帮用户停用或卸载。不要因为装了插件就保证它能搜索或播放某个平台。
+装完后可以用 `aurora_ui_exec` 调用 `plugin_list` 列出现有插件，确认名称、版本、启用状态；用 `metadata_providers` / `radio_sources` / `source_list` / `chart_catalog` 核对对应能力是否出现；如有问题帮用户停用或卸载。不要因为装了插件就保证它能搜索或播放某个平台。
 
 ## 6. 向导问答三：配置 AI 接口
 
