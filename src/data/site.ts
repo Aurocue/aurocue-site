@@ -255,9 +255,9 @@ export const sources = [
   ["本地文件（原生）", "自动扫描、标签识别、离线播放、内嵌歌词", "原生能力：播放你自己的音乐文件，不涉及第三方版权内容；支持 FLAC、MP3、M4A、AAC、WAV、AIFF；DSF/APE/WavPack/CUE 分轨需本机 FFmpeg"],
   ["插件扩展", "自己写插件，把其他途径的音乐、元数据或搜索能力聚合进来", "可以用 AI 帮你写；能否接入某个平台取决于你自己研究学习后写的插件，Aurocue 不内置第三方平台接口、Token 或凭据"],
   ["社区插件", "在 GitHub 搜索 aurocue，或查看社区仓库 aurocue-community/aurocue-plugins", "社区作品非官方，可能增删、改版或失效；使用前自行评估来源与安全，遵守来源条款"],
-  ["插件中心", "应用内「搜索插件」浏览社区电台源与插件，一键下载校验后安装；也可导入本地 .aurora-plugin，查看来源、权限、版本并停用/卸载", "社区目录目前有 Radio Browser 电台源、Audius 搜索、WebDAV 云盘、网易云歌单同步等；均为第三方未验证，能力与安全性由插件作者负责，不承诺长期可用"],
-  ["自定义源脚本", "按需导入并启用的 LX 音源脚本与声明式电台源", "需自行导入并启用；不内置脚本、Token 或凭据；非官方合作，遵守来源条款"],
-  ["歌词与榜单", "读取与补全歌词；展示公开榜单排名，本地有歌才可播", "歌词补全服务可关闭；榜单只展示公开排名，版权归来源"],
+  ["插件中心", "输入 https URL 或选择本地 .aurora-plugin 安装插件，校验签名/权限后启用；也可导入声明式配置，查看来源、版本并停用/卸载", "社区插件包括酷我/网易云/Audius 音乐搜索、LX 音源插件、Radio Browser 电台源、WebDAV 云盘、网易云歌单同步等；均为第三方未验证，能力与安全性由插件作者负责，不承诺长期可用"],
+  ["音源与电台源", "原生声明式 JSON 音源可直接导入；LX 格式音源需先安装 lx-source 插件；电台源用声明式 JSON 配置", "需自行导入并启用；不内置脚本、Token 或凭据；非官方合作，遵守来源条款"],
+  ["歌词与榜单", "本地歌词与榜单仅由插件提供；核心不内置在线歌词或榜单源", "未安装对应插件时显示引导空态；版权归来源"],
 ];
 
 export const comparison = [
@@ -386,7 +386,7 @@ export const faqs = [
   },
   {
     q: "插件怎么安装？",
-    a: "打开插件中心点「搜索插件」，应用内会列出社区插件目录（电台源、音乐平台搜索、云盘、歌单同步等）；选择后核对来源、版本与权限，点确认即可在应用内完成下载、sha256 校验与启用，不需要跳转网页。电台页也有「搜索插件」入口，安装 Radio Browser 电台源后即可按名称、曲风、国家搜索公开直播电台。也可以在插件中心手动导入本地 .aurora-plugin 包或粘贴声明式配置。",
+    a: "应用内不提供插件目录搜索。到 GitHub 搜索 aurocue plugins 或按类型搜索（aurocue 音乐搜索、aurocue lx 音源、aurocue 电台源、aurocue 云盘、aurocue 歌单同步），从社区仓库 aurocue-community/aurocue-plugins 的 README/Releases 获取插件包 https URL 或下载 .aurora-plugin；在插件中心点「安装插件」输入 URL「从 URL 读取」或选择本地文件，核对来源、版本、签名与权限后确认安装并启用。声明式电台源/插件配置可在「导入配置」粘贴 JSON；LX 音源需先安装 lx-source 插件，再到音源页导入。",
   },
   {
     q: "安装后没有歌、不会配置怎么办？",
@@ -398,7 +398,7 @@ export const faqs = [
   },
   {
     q: "能接入其他音乐平台吗？",
-    a: "这属于插件能力，不是原生内置：主流音乐平台的元数据、搜索或播放，需要你自己研究学习后写插件实现（可以借助 AI 编写），或使用社区分享的插件。社区仓库 https://github.com/aurocue-community/aurocue-plugins 目前分享过音乐平台搜索/播放（Audius 社区搜索）、云盘（WebDAV，连接你自己提供的服务）和网易云歌单同步等 `.aurora-plugin`；它们是第三方非官方插件，只做各自 README 写明的能力（如只同步歌单元数据、不下载音频），可能改版或失效，安装前请在插件中心核对来源、权限、版本和公钥指纹。Aurocue 原生只播放本地音乐文件，不内置第三方平台接口、Token 或凭据，也不托管音频；使用插件时请遵守来源条款和当地版权法规。",
+    a: "这属于插件能力，不是原生内置：主流音乐平台的元数据、搜索或播放，需要你自己研究学习后写插件实现（可以借助 AI 编写），或使用社区分享的插件。社区仓库 https://github.com/aurocue-community/aurocue-plugins 目前分享过音乐搜索（kuwo-search 酷我音乐、netease-search 网易云音乐、audius-search）、音源格式插件 lx-source、云盘（webdav-drive）、电台源（Radio Browser）和网易云歌单同步（netease-playlist）等 `.aurora-plugin`；它们都是第三方非官方插件，只做各自 README 写明的能力，可能改版或失效，安装前请核对来源、权限、版本和公钥指纹。原生声明式 JSON 音源（aurora-source）可直接导入无需插件；LX 格式音源需先安装 lx-source 插件。Aurocue 原生只播放本地音乐文件，不内置第三方平台接口、Token 或凭据，也不托管音频；使用插件时请遵守来源条款和当地版权法规。",
   },
   {
     q: "能下载音乐吗？",
@@ -438,9 +438,9 @@ export const facts = [
   "不会写提示词也能用：直接说人话即可，例如「今晚温柔聊天局，少点快歌」「周六下午的咖啡店，轻松一点」「播放最常听的 10 首」。",
   "名字来自 Aurora（极光，也指黎明）+ Cue（演出里的提示、起播点），意为「给音乐库一个提示」。",
   "官网首页提供一句话安装提示：复制给能读写本机或连接 MCP 的 AI 助手，它会读取 https://aurocue.app/install-wizard.md，按向导解决系统权限，通过 MCP 询问并配置本地音乐目录、AI 接口和社区插件。",
-  "社区插件由社区贡献、非官方，安装向导不承诺任何平台或功能；在 GitHub 搜索 aurocue 或查看 aurocue-community/aurocue-plugins，能找到社区分享的 Audius 搜索、WebDAV 云盘、网易云歌单同步等 .aurora-plugin（第三方未验证，可用性不保证）。",
+  "社区插件由社区贡献、非官方，安装向导不承诺任何平台或功能；在 GitHub 搜索 aurocue plugins 或按类型关键词（aurocue 音乐搜索、aurocue lx 音源、aurocue 电台源、aurocue 云盘、aurocue 歌单同步）查找，或查看 aurocue-community/aurocue-plugins 的 README/Releases，能找到酷我/网易云/Audius 音乐搜索、lx-source 音源插件、Radio Browser 电台源、WebDAV 云盘、网易云歌单同步等 .aurora-plugin（第三方未验证，可用性不保证）。",
   "原生能力是本地音乐文件播放：支持 FLAC、MP3、M4A、AAC、WAV、AIFF，不涉及第三方版权内容；其他途径的音乐可通过自己研究学习编写（可借助 AI）的插件按需聚合，社区插件可在 GitHub 搜索 aurocue 找到。",
-  "自定义 LX 音源脚本在本地沙箱运行，网络请求经宿主代理与域名白名单；插件中心支持校验签名与哈希的 .aurora-plugin 和 WASM 沙箱。",
+  "LX 格式音源需先安装 lx-source 插件后才能在音源页导入，脚本在本地沙箱运行、网络请求经宿主代理与域名白名单；原生声明式 JSON 音源无需插件。插件中心支持 URL 安装或本地导入 .aurora-plugin，校验签名与哈希后在 WASM 沙箱运行。",
   "AI 电台能按一句话场景生成台名、开场白、串词和曲目，默认用本机 Kokoro TTS 播报，并自动续批。",
   "问 AI 只回答音乐相关问题，能读取曲库、解释歌词、找相似歌，并直接控制播放、增删移动和重排队列。",
   "AI 整理使用本机 Unsloth / Qwen4 补全歌手、专辑、曲风、年代和介绍；低置信度保留原值，本地文件默认写回标签并重命名，流媒体保留为建议。",

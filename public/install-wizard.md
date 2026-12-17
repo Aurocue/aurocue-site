@@ -101,39 +101,39 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
 
 ## 5. 向导问答二：是否安装插件
 
-先解释清楚：插件是扩展来源和玩法的唯一方式；Aurocue 原生只有本地音乐播放，不内置任何第三方音乐平台接口。社区插件非官方、不保证可用，是否安装、装哪个由用户自己决定。
+先解释清楚：Aurocue 原生只有本地音乐文件扫描、搜索与播放，不内置任何第三方音乐平台接口、在线搜索、在线榜单或线上音乐解析。联网能力（在线搜索、封面/歌词、线上音乐播放解析、云盘、电台源、歌单同步、LX 音源格式等）都来自用户显式安装并启用的插件或音源文件。
+
+应用内**没有插件目录搜索**；插件中心只有「安装插件」（URL 安装 / 本地 `.aurora-plugin` 导入）和「导入配置」。
 
 问用户：「要不要我帮你去 GitHub 找社区分享的 Aurocue 插件，列出来给你选？」
 
 如果用户要：
 
-1. **优先在应用内搜索**：让用户打开 Aurocue 的 **插件中心 → 搜索插件**（或 **电台** 页 → 搜索插件），应用会读取 `https://aurocue.app/plugins/catalog.json`（社区索引，条目与下载地址以当时目录为准），列出可安装的社区电台源、音乐平台搜索、云盘与歌单同步插件；点「安装」后在应用内核对来源、版本、权限与未验证第三方提示，再点「确认安装并启用」。**不要先打开 GitHub 网页让用户去网页上找/装插件**；安装动作留在应用内完成。
-2. 如果应用内目录暂时加载失败，或用户想找目录之外的插件，再退回 GitHub 搜索 `aurocue plugins`、`aurocue plugin`、`aurocue 电台源`、`aurocue lx 音源` 等关键词，查看社区仓库 `https://github.com/aurocue-community/aurocue-plugins` 的 README 与 Releases（社区匿名维护、非官方仓库，内容可能增删或失效）。
-3. 目前社区仓库/应用内目录实际出现过的插件类型（版本和可用性以页面为准，不要承诺长期可用）：
-   - **电台源**：`community.radio-browser`（Radio Browser 电台源）与 `community.radio-browser-zh`（Radio Browser 华语电台）；安装启用后才会联网请求 `all.api.radio-browser.info` 的公开目录，不含 Token / Cookie / 音频直链。
-   - **音乐平台搜索/播放插件**：例如 `audius-search.aurora-plugin`（Audius 社区搜索，第三方公开曲目元数据；搜索只返回元数据，播放由宿主校验域名并代理音频流）。
-   - **云盘插件**：例如 `webdav-drive.aurora-plugin`（WebDAV 云盘；需要用户自己提供 WebDAV 地址、账号和密码/应用密码，当前只支持索引同步，宿主会拦截内网/回环地址）。
-   - **歌单同步插件**：例如 `netease-playlist.aurora-plugin`（网易云歌单同步（社区）；点「打开登录窗口」在应用内弹出网易云登录窗口，在窗口里登录后点「刷新状态」，只同步歌单曲目元数据到本地歌单/待寻找，不读取音频地址、不下载音频）。
-   仓库里也可能有 `light-source.js`（LX 自定义源脚本）；查看 README 确认实际文件名、版本和说明。
-4. 把要装的插件列成清单给用户：名称、来源、版本、用途、需要的权限（网络白名单、密钥、KV、播放/下载、云盘或歌单同步能力）、需要的外部账号或服务器（如 WebDAV、网易云账号）以及非官方与失效风险。社区插件会显示为「第三方未验证」并带公钥指纹，安装前让用户核对来源和权限。**不要写「官方支持某平台」**；找到什么就如实说什么，找不到就告诉用户目前没找到可用的。
+1. **去哪里找插件 / 搜索关键词**：在 GitHub 搜索 `aurocue plugins`、`aurocue plugin`，或按类型搜索：
+   - 音乐搜索：`aurocue 音乐搜索`、`aurocue 酷我`、`aurocue 网易云`、`aurocue audius`
+   - 音源格式：`aurocue lx 音源`、`aurocue source-converter`
+   - 电台源：`aurocue 电台源`、`aurocue radio`
+   - 云盘：`aurocue 云盘`、`aurocue webdav`
+   - 歌单同步：`aurocue 歌单同步`、`aurocue 网易云歌单`
+   社区仓库：`https://github.com/aurocue-community/aurocue-plugins`（README 与 Releases 里列出插件包下载 URL；社区匿名维护、非官方，内容可能增删或失效）。
+2. **可以安装的插件类型**（版本与可用性以仓库 README / Releases 为准，不要承诺长期可用）：
+   - **音乐搜索（`metadata-provider`）**：只检索曲目元数据，不返回音频地址。例：`kuwo-search`（酷我音乐）、`netease-search`（网易云音乐）、`audius-search`（Audius 社区搜索）。安装启用后搜索页来源筛选会出现对应来源；酷我/网易云搜索结果的播放需配合已启用的音源脚本/插件（`playbackSource` 分别为 `kw` / `wy`）。
+   - **音源格式（`source-converter`）**：`lx-source`（LX 音源插件，`sourceFormats: ["lx"]`）——**必须先安装并启用它，才能在「音源」页导入和启用 LX 格式音源（`/** @name ... */` JS 脚本）**。用户也可以自己写 `source-converter` 插件把自定义格式转换为原生 JSON 音源。
+   - **原生声明式 JSON 音源（不需要插件）**：完全兼容 Aurocue 原生格式的音源文件可直接在「音源」页导入：`schemaVersion: 1`、`kind: "aurora-source"`，声明 `musicUrlSources`、`network` 域名白名单、`request` 请求模板和 `response.url` JSONPath。
+   - **电台源（`radio-source` 声明式 JSON）**：例：`community.radio-browser`、`community.radio-browser-zh`。通过「导入配置」粘贴 `schemaVersion: 1` 的电台源 JSON，校验后自动启用；不含 Token/Cookie/音频直链。
+   - **云盘（`cloud-drive`）**：例：`webdav-drive`（WebDAV 云盘，需要用户自己的 WebDAV 地址、账号和密码/应用密码；当前仅支持索引同步，宿主会拦截内网/回环地址）。
+   - **歌单同步（`playlist-sync`）**：例：`netease-playlist`（网易云歌单同步；在插件自己的登录窗口登录后，只同步歌单曲目元数据到本地歌单/待寻找，不读取音频地址、不下载音频）。
+   - **自定义 LX 音源脚本**：属于 LX 格式，必须先安装 `lx-source` 插件后，再在「音源」页通过 URL / 粘贴文本 / 本地文件导入。
+3. **插件安装方式（没有应用内目录搜索）**：
+   - **URL 安装 `.aurora-plugin`**：在 GitHub Release / README 复制插件包直链（必须是 https），打开 Aurocue「插件中心 → 安装插件」，把 URL 填进输入框点「从 URL 读取」，核对名称、版本、签名/公钥指纹与权限清单后确认安装，再在插件列表启用。也可以用 MCP：先 `plugin_fetch_package({ url })` 取回包，再 `plugin_inspect_package` 展示结果，用户确认后用一次性 `confirmationToken` 调 `plugin_install_package`，最后 `plugin_set_enabled`。
+   - **本地导入 `.aurora-plugin`**：把插件包下载到本机，在「插件中心 → 安装插件」点「选择本地插件包」，核对签名与权限后确认安装；第三方未验证插件必须让用户明确确认。
+   - **声明式电台源 JSON**：在「插件中心 → 导入配置」粘贴 JSON（或调用 `plugin_import_config`），校验后自动启用。
+   - **LX 音源脚本**：先按上面方式安装并启用 `lx-source` 插件；再到「音源」页导入（URL / 粘贴文本 / 本地文件）。未安装 `lx-source` 时导入/启用 LX 音源会报 `source_plugin_required`。
+   - **原生 JSON 音源**：直接在「音源」页导入，无需插件，启用后状态为 ready。
+4. 把要装的插件列成清单给用户：名称、来源、版本、用途、需要的权限（网络白名单、密钥、KV、播放/下载、云盘/歌单同步/格式转换能力）、需要的外部账号或服务器以及非官方与失效风险。社区插件会显示为「第三方未验证」并带公钥指纹，安装前让用户核对来源和权限。**不要写「官方支持某平台」**；找到什么就如实说什么，找不到就告诉用户目前没找到可用的。
 5. 让用户明确选要装哪些。用户没选的不装；安装前再次展示来源、版本、权限清单与未验证第三方提示。
 
-按插件类型安装：
-
-- **声明式电台源 JSON（含 `schemaVersion: 1`）**：把 JSON 内容直接传给本机命令（会自动校验并启用）：
-  ```js
-  (async () => {
-    const invoke = window.__TAURI_INTERNALS__.invoke;
-    const payload = /* 从插件文件读取并解析的 JSON 对象 */;
-    const outcome = await invoke('plugin_import_config', { pluginId: null, payload });
-    return JSON.stringify(outcome);
-  })()
-  ```
-  装完调用 `invoke('radio_sources')` 确认电台源已出现。
-- **LX 自定义源脚本（`.js`，以 `/**` 或 `/*!` 开头）**：调用 MCP 工具 `aurora_source_import_text({ text })` 导入，记下返回的 `record.id`，再调用 `aurora_source_enable({ source_id })`；用 `aurora_source_status` 和 `aurora_source_logs` 检查是否正常。失败就告诉用户错误并建议停用。
-- **`.aurora-plugin` 插件包**：把文件下载到本机，优先让用户在「插件中心 → 导入插件包」里选择文件，在弹窗里核对签名、公钥指纹和权限清单后确认安装；或者用户同意后由你调用 `plugin_inspect_package` 展示检查结果，用户确认后再用返回的一次性 `confirmationToken` 调用 `plugin_install_package`，最后调用 `plugin_set_enabled` 启用。第三方未验证插件必须让用户明确确认。
-
-装完后可以用 `aurora_ui_exec` 调用 `plugin_list` 列出现有插件，确认名称、版本、启用状态；如有问题帮用户停用或卸载。不要因为装了插件就保证它能搜索或播放某个平台。
+装完后可以用 `aurora_ui_exec` 调用 `plugin_list` 列出现有插件，确认名称、版本、启用状态；用 `metadata_providers` / `radio_sources` / `source_list` 核对对应能力是否出现；如有问题帮用户停用或卸载。不要因为装了插件就保证它能搜索或播放某个平台。
 
 ## 6. 向导问答三：配置 AI 接口
 
@@ -181,10 +181,8 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
 
 - **扫描到 0 首**：目录路径不对、目录里没有支持的音频文件，或 macOS 未授权该文件夹。先确认路径和文件，再检查「系统设置 → 隐私与安全性 → 文件与文件夹 / 完全磁盘访问权限」。
 - **AI 检测不通**：确认 Base URL 以 `/v1` 或服务实际路径结尾，模型名是服务端提供的 ID，本机服务已启动；云端服务确认 Key 有效且有额度。
-- **插件装不上**：`.aurora-plugin` 需要有效签名与正确的包结构；声明式电台源 JSON 需要 `schemaVersion: 1`；LX 脚本需要以 `/**` 或 `/*!` 开头。把具体错误原文告诉用户；不确定的插件不要强行启用。
-- **社区插件找不到**：GitHub 搜索 `aurocue`，查看 `aurocue-community/aurocue-plugins` 的 README 与 Releases，或在 Issues / Discussions 里问；仓库内容可能变化，安装向导不承诺某个平台一定有插件或长期可用。
+- **插件装不上**：URL 安装只接受 https 公网地址；`.aurora-plugin` 需要有效签名与正确的包结构；声明式电台源 JSON 需要 `schemaVersion: 1`；LX 脚本需要先安装 `lx-source` 插件且脚本以 `/**` 或 `/*!` 开头；原生 JSON 音源需要 `kind: "aurora-source"` 与合法 `network` / `response.url`。把具体错误原文告诉用户；不确定的插件不要强行启用。
+- **社区插件找不到**：GitHub 搜索 `aurocue plugins` / `aurocue plugin` 或按类型关键词（`aurocue 音乐搜索`、`aurocue lx 音源`、`aurocue 电台源`、`aurocue 云盘`、`aurocue 歌单同步`）搜索，查看 `aurocue-community/aurocue-plugins` 的 README 与 Releases；应用内没有插件目录搜索。仓库内容可能变化，安装向导不承诺某个平台一定有插件或长期可用。
 - **WebDAV 云盘连不上**：确认地址是 WebDAV 根路径且公网可访问（当前宿主代理会拦截局域网/回环地址），账号密码/应用密码正确；同步只写元数据索引，播放首次会缓存到本地。
 - **网易云歌单同步登录**：点「打开登录窗口」后，应用内会弹出网易云登录窗口；在窗口里完成登录（扫码或账号密码），然后回到对话框点「刷新状态」；宿主会把该窗口里该插件白名单域名的登录 Cookie 交给插件保存到本机加密存储（应用数据目录，权限 0600，不触发系统钥匙串授权），不返回界面、不写日志。
 
-
-> 在线搜索（酷我音乐 / 网易云音乐 / Audius）由社区插件提供：在「插件中心 → 搜索插件」安装并启用 `kuwo-search` / `netease-search`；核心播放器只提供本地音乐库搜索与播放。播放线上曲目需在「音源」页导入并启用对应 LX 自定义源脚本（`kw` / `wy`）。
