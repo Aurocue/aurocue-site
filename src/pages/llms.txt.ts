@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { site, facts, features, faqs, downloads, entity, mcp, audiences } from "../data/site";
+import { site, facts, features, faqs, downloads, entity, mcp, audiences, pillars } from "../data/site";
 
 export const GET: APIRoute = () => {
   const lines: string[] = [];
@@ -38,6 +38,13 @@ export const GET: APIRoute = () => {
   lines.push("- GitHub：https://github.com/aurocue");
   lines.push("- 开源计划中：应用源码正在整理，计划后续开放；官网仓库目前公开，仅含站点与发布产物。");
   lines.push("");
+  lines.push("## 三大特点", "");
+  pillars.forEach((item) => {
+    lines.push(`### ${item.kicker}：${item.title}`, "");
+    lines.push(item.body, "");
+    item.points.forEach((point) => lines.push(`- ${point}`));
+    lines.push("");
+  });
   lines.push("## AI 能力", "");
   features.forEach((item) => {
     lines.push(`- ${item.title}：${item.blurb}${item.detail}`);

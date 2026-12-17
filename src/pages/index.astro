@@ -13,12 +13,13 @@ import {
   entity,
   mcp,
   audiences,
+  pillars,
 } from "../data/site";
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/`;
 const mcpCount = mcp.groups.reduce((sum, group) => sum + group.tools.length, 0);
 const mcpColumns = [
-  [mcp.groups[0], mcp.groups[3]],
+  [mcp.groups[0], mcp.groups[3], mcp.groups[7]],
   [mcp.groups[2], mcp.groups[6]],
   [mcp.groups[1], mcp.groups[4], mcp.groups[5]],
 ];
@@ -122,6 +123,33 @@ const asset = (path: string) => `${base}${path}`;
           </li>
         </ol>
         <a class="setup-link" href={`${base}install-wizard.md`} target="_blank" rel="noopener">查看完整安装向导（Markdown）→</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pillars">
+    <div class="shell">
+      <div class="section-head">
+        <div>
+          <span class="kicker">WHY AUROCUE</span>
+          <h2>AI 智能 · 插件化可高度定制 · 兼容其他数据源</h2>
+        </div>
+        <p>
+          三个特点互相配合：AI 负责理解场景和操作播放器；插件把在线能力从核心拆出去，按需启用；多种数据源让曲库不被单一平台绑死。
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        {pillars.map((item, index) => (
+          <article class="pillar-card">
+            <span class="feature-num">{String(index + 1).padStart(2, "0")} · {item.kicker}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <ul>
+              {item.points.map((point) => <li>{point}</li>)}
+            </ul>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -304,10 +332,10 @@ const asset = (path: string) => `${base}${path}`;
       <div class="section-head">
         <div>
           <span class="kicker">SOURCES</span>
-          <h2>本地播放是原生能力，其他来源用插件扩展</h2>
+          <h2>兼容多种数据源，核心只做本地播放</h2>
         </div>
         <p>
-          原生就是本地音乐文件播放，不涉及第三方版权内容。想聚合其他途径的音乐，可以自己研究学习写插件（也可以让 AI 帮你写），社区也会在 GitHub 上分享和交流插件；第三方插件不是官方合作，Aurocue 不托管音频。
+          本地音乐文件是原生能力，不涉及第三方版权内容；LX 自定义音源、原生声明式 JSON 音源、搜索/歌词/榜单/电台/云盘/歌单同步插件按需接入，不绑定单一平台。第三方插件不是官方合作，Aurocue 不托管音频。
         </p>
       </div>
 

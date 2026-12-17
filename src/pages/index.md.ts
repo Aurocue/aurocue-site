@@ -12,6 +12,7 @@ import {
   entity,
   mcp,
   audiences,
+  pillars,
 } from "../data/site";
 
 export const GET: APIRoute = () => {
@@ -48,6 +49,13 @@ export const GET: APIRoute = () => {
   lines.push("## 产品事实", "");
   facts.forEach((fact) => lines.push(`- ${fact}`));
   lines.push("");
+  lines.push("## 三大特点", "");
+  pillars.forEach((item) => {
+    lines.push(`### ${item.kicker}：${item.title}`, "");
+    lines.push(item.body, "");
+    item.points.forEach((point) => lines.push(`- ${point}`));
+    lines.push("");
+  });
   lines.push("## AI 能力", "");
   features.forEach((item) => {
     lines.push(`### ${item.title}`, "", item.blurb, "", item.detail, "");
