@@ -1,6 +1,6 @@
 # 安装 Aurocue
 
-当前版本：v0.3.0。原生能力是本地音乐文件播放，不涉及第三方版权内容；插件、自定义音源与电台源按需导入启用。
+当前版本：v0.4.0。原生能力是本地音乐文件播放，不涉及第三方版权内容；插件、自定义音源与电台源按需导入启用。
 
 ## 一句话让 AI 帮你安装和配置
 
@@ -12,7 +12,7 @@
 
 要求：macOS 11+，Apple Silicon（arm64）。
 
-1. 从 [Releases](https://github.com/aurocue/aurocue-site/releases) 下载 `Aurocue-0.3.0-macos-arm64.dmg`。
+1. 从 [Releases](https://github.com/aurocue/aurocue-site/releases) 下载 `Aurocue-0.4.0-macos-arm64.dmg`。
 2. 打开 DMG，把 `Aurocue.app` 拖进「应用程序」。
 3. 如果提示“已损坏，无法打开”，执行：
 
@@ -29,7 +29,7 @@
 
 要求：Windows 10/11 64 位。当前为 Beta。
 
-1. 从 Releases 下载 `Aurocue-0.3.0-windows-x64-setup.exe`。
+1. 从 Releases 下载 `Aurocue-0.4.0-windows-x64-setup.exe`。
 2. 运行 NSIS 安装包；SmartScreen 提示时选择“更多信息 → 仍要运行”。
 3. MP3、FLAC、AAC、WAV 等常见格式可直接播放；DSF、APE、WavPack 或 CUE 分轨需先安装 FFmpeg：执行 `winget install Gyan.FFmpeg`，或把 `ffmpeg.exe` 放到 `Aurocue.exe` 同目录。
 4. 安装包通过 WebView2 引导程序按需安装运行时；缺少 WebView2 的机器在安装时需要联网。

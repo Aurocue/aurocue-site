@@ -4,7 +4,7 @@
 
 **愿景：让任何人、在任何场景，说一句想听什么，就能听到合适的音乐。**
 
-Aurocue 是 AI 智能、插件化可高度定制的音乐播放器，支持 macOS、Windows、iOS 与 Android（当前版本 v0.3.0；macOS 与 Windows 已提供下载，iOS / Android 端正在研发中，即将推出）。三大特点：**AI 智能**（AI 电台、问 AI、AI 歌单、AI 整理、品味引擎）、**插件化可高度定制**（核心本地离线，在线能力全部插件化）、**兼容其他数据源**（本地文件、LX 自定义音源、原生声明式 JSON 音源与社区插件）。目前重点服务需要长时间连续放歌的主播和门店。
+Aurocue 是 AI 智能、插件化可高度定制的音乐播放器，支持 macOS、Windows、iOS 与 Android（当前版本 v0.4.0；macOS 与 Windows 已提供下载，iOS / Android 端正在研发中，即将推出）。三大特点：**AI 智能**（AI 电台、问 AI、AI 歌单、AI 整理、品味引擎）、**插件化可高度定制**（核心本地离线，在线能力全部插件化）、**兼容其他数据源**（本地文件、LX 自定义音源、原生声明式 JSON 音源与社区插件）。目前重点服务需要长时间连续放歌的主播和门店。
 
 官方网址：**https://aurocue.app/** · [官网下载](https://aurocue.app/#download) · [Releases](https://github.com/aurocue/aurocue-site/releases)
 

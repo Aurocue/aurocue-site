@@ -17,14 +17,14 @@
 
 如果还没安装：
 
-- **macOS**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.3.0-macos-arm64.dmg`（macOS 11+，Apple Silicon）。打开 DMG，把 `Aurocue.app` 拖进「应用程序」，然后从「应用程序」打开。
+- **macOS**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.0-macos-arm64.dmg`（macOS 11+，Apple Silicon）。打开 DMG，把 `Aurocue.app` 拖进「应用程序」，然后从「应用程序」打开。
   - 若提示「已损坏，无法打开」：这是未签名安装包的隔离标记，不是文件损坏。运行：
     ```bash
     sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app
     ```
     然后重新打开 Aurocue；命令只需执行一次。
   - 若提示「无法验证开发者」：右键 Aurocue → 打开，或到「系统设置 → 隐私与安全性」点「仍要打开」。
-- **Windows**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.3.0-windows-x64-setup.exe`（Windows 10/11 64 位，Beta）。运行安装包；SmartScreen 提示时选择「更多信息 → 仍要运行」。缺少 WebView2 时安装程序会联网安装运行时。
+- **Windows**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.0-windows-x64-setup.exe`（Windows 10/11 64 位，Beta）。运行安装包；SmartScreen 提示时选择「更多信息 → 仍要运行」。缺少 WebView2 时安装程序会联网安装运行时。
   - DSF / APE / WavPack / CUE 分轨需要 FFmpeg：macOS 可 `brew install ffmpeg`，Windows 可 `winget install Gyan.FFmpeg` 或把 `ffmpeg.exe` 放到 `Aurocue.exe` 同目录；MP3/FLAC/AAC/WAV 等常见格式不需要。
 - iOS 与 Android 端正在研发中，暂未提供公开下载。
 
@@ -78,7 +78,7 @@ Windows 一般不需要额外目录权限；若音乐放在受保护的目录，
 
 先问用户：「你的本地音乐文件夹在哪个路径？例如 `~/Music` 或外置硬盘里的文件夹。」
 
-Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目录。把 `downloadDir` 设为用户指定的文件夹并立即扫描：
+Aurocue 0.4.0 用设置里的「下载目录」作为本地音乐库的扫描目录。把 `downloadDir` 设为用户指定的文件夹并立即扫描：
 
 ```js
 (async () => {
