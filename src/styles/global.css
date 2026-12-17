@@ -851,6 +851,20 @@ a {
   margin-bottom: 0;
 }
 
+.entity-copy .entity-vision {
+  margin-bottom: 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--acid);
+  color: var(--text);
+  font-size: 15px;
+}
+
+.entity-vision strong {
+  margin-right: 4px;
+  color: var(--acid);
+  font-weight: 600;
+}
+
 .entity-not {
   display: grid;
   gap: 8px;

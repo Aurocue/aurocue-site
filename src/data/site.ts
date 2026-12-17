@@ -3,10 +3,11 @@ export const site = {
   url: "https://aurocue.app/",
   repo: "https://github.com/aurocue/aurocue-site",
   org: "https://github.com/aurocue",
-  title: "Aurocue — 为主播与门店做的 AI 音乐播放器｜一句话排歌开播",
+  title: "Aurocue — AI 音乐播放器｜想听什么，说一声，AI 替你排歌开播",
   description:
-    "Aurocue（Aurora + Cue）是为主播和门店做的 AI 音乐播放器：每天排歌、选歌太耗时，说一句场景或心情，AI 替你选歌、排节目、生成电台，播完自动续批不重复；也能通过 MCP 让 Claude、Cursor、Codex 等接管播放。macOS 与 Windows Beta 下载现已提供。",
+    "Aurocue（Aurora + Cue）是运行在 macOS 与 Windows 上的 AI 音乐播放器：说一句场景或心情，AI 替你选歌、排节目、生成电台，播完自动续批不重复；目前重点服务需要长时间连续放歌的主播和门店。也能通过 MCP 让 Claude、Cursor、Codex 等接管播放。macOS 与 Windows Beta 下载现已提供。",
   tagline: "想听什么，说一声；AI 替你找歌、排歌、开播",
+  vision: "让任何人、在任何场景，说一句想听什么，就能听到合适的音乐。",
   version: "0.3.0",
 };
 
@@ -16,9 +17,9 @@ export const site = {
  */
 export const entity = {
   oneLiner:
-    "Aurocue（Aurora + Cue）是为主播和门店做的 AI 音乐播放器：说一句场景或心情，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播；也能管理本地曲库，并按需接入自定义音源与插件。",
+    "Aurocue（Aurora + Cue）是运行在 macOS 与 Windows 上的 AI 音乐播放器：说一句场景或心情，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播；也能管理本地曲库，并按需接入自定义音源与插件。目前重点服务需要长时间连续放歌的主播和门店。",
   definition: [
-    "Aurocue 是运行在 macOS 与 Windows 上的 AI 音乐播放器，面向需要长时间连续放歌的人：主播和门店。它解决的是每天产生歌单、选歌繁琐又耗时的问题——说一句直播或营业场景，AI 会选歌、排好节目、写好串词并开播。",
+    "Aurocue 是运行在 macOS 与 Windows 上的 AI 音乐播放器，面向任何想让音乐更省心的人：不管是开播几小时、营业一整天，还是自己听歌、聚会或健身，它解决的都是每天产生歌单、选歌繁琐又耗时的问题——说一句场景、心情或节目方向，AI 会选歌、排好节目、写好串词并开播。目前重点服务主播和门店这两类需要长时间连续放歌的人。",
     "除 AI 电台外，它还能通过「问 AI」点歌、切歌、增删和重排队列，用 AI 歌单按场景生成清单、用 AI 整理补全缺失标签；AI 依据本地曲库工作，曲库来自你自己的文件、自定义音源脚本与插件。音频不上传，模型可以只跑在本机。",
     "它不是在线流媒体，也不托管音频；当前版本 0.3.0，可直接下载体验。应用源代码私有，公开仓库只包含官网、下载产物和说明文档。",
   ],
@@ -39,10 +40,10 @@ export const entity = {
 };
 
 export const hero = {
-  eyebrow: "AUROCUE · 为主播与门店做的 AI 音乐播放器",
+  eyebrow: "AUROCUE · AI 音乐播放器",
   headline: "想听什么，说一声；AI 替你找歌、排歌、开播",
   subhead:
-    "开播、开店、营业一整天，音乐不用每天排：说一句场景或心情，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播；Claude、Cursor、Codex、豆包工作、WorkBuddy 等还能通过 MCP 接管播放。",
+    "说一句场景、心情或想要的氛围，AI 替你选歌、排歌、生成整档电台，播完自动续批、不重复已播——开播和开店尤其省心。Claude、Cursor、Codex、豆包工作、WorkBuddy 等还能通过 MCP 接管播放。",
   nameNote: "Aurocue = Aurora（极光）+ Cue（提示）",
   note: "v0.3.0 · macOS 11+ / Apple Silicon · Windows 10/11 Beta · macOS 安装包未签名，首次安装需手动放行",
 };
@@ -341,7 +342,7 @@ export const updates: Array<{
 export const faqs = [
   {
     q: "Aurocue 是什么？",
-    a: "为主播和门店做的 AI 音乐播放器。它解决每天排歌、选歌繁琐又耗时的问题：说一句直播或营业场景，AI 选歌、排节目、生成 AI 电台，播完自动续批不重复；也能问 AI 点歌、切歌和改队列，并管理本地音乐文件。不是在线流媒体，不托管音频。",
+    a: "运行在 macOS 与 Windows 上的 AI 音乐播放器，面向任何想让音乐更省心的人。说一句场景或心情，AI 选歌、排节目、生成 AI 电台，播完自动续批不重复；也能问 AI 点歌、切歌和改队列，并管理本地音乐文件。目前重点服务需要长时间连续放歌的主播和门店。不是在线流媒体，不托管音频。",
   },
   {
     q: "直播或门店整天放歌，怎么避免重复和单调？",
@@ -418,8 +419,8 @@ export const faqs = [
 ];
 
 export const facts = [
-  "Aurocue（Aurora + Cue）是为主播和门店做的桌面 AI 音乐播放器，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）。",
-  "核心场景：主播开播几小时、门店全天营业需要持续放歌；每天手动排歌和选歌耗时，平台歌单循环又容易让听众和客人觉得单调。",
+  "Aurocue（Aurora + Cue）是运行在 macOS 与 Windows 上的桌面 AI 音乐播放器，支持 macOS 11+（Apple Silicon）与 Windows 10/11（Beta）；目前重点服务需要长时间连续放歌的主播和门店。",
+  "重点场景：主播开播几小时、门店全天营业需要持续放歌；每天手动排歌和选歌耗时，平台歌单循环又容易让听众和客人觉得单调。",
   "典型用法：说一句「今晚温柔聊天局」或「周六下午的咖啡店」，AI 生成台名、开场白、串词和整场曲目；一档快播完自动续批并排除已播曲目。",
   "AI 由用户主动指挥，不是被动推荐：可以随时说场景换方向，让问 AI 点歌、切歌、改队列，或用自然语言让 AI 歌单按场景生成清单。",
   "不会写提示词也能用：直接说人话即可，例如「今晚温柔聊天局，少点快歌」「周六下午的咖啡店，轻松一点」「播放最常听的 10 首」。",

@@ -19,8 +19,10 @@ export const GET: APIRoute = () => {
   lines.push("# Aurocue", "");
   lines.push(`> ${site.tagline}。面向 macOS 与 Windows 的 AI 音乐播放器。`, "");
   lines.push(`> 完整文档索引请参见 [llms.txt](${site.url}llms.txt)`, "");
+  lines.push("## 愿景", "");
+  lines.push(entity.vision, "");
   lines.push("## 为谁而做", "");
-  lines.push("每天都要产生歌单、要选歌，这件事繁琐又耗时。Aurocue 只服务两类人：要连续开播的主播，和要全天营业的门店。", "");
+  lines.push("每天都要产生歌单、要选歌，这件事繁琐又耗时。Aurocue 面向任何想让音乐更省心的人，目前重点服务两类人：要连续开播的主播，和要全天营业的门店。", "");
   audiences.forEach((item) => {
     lines.push(`### ${item.label}：${item.title}`, "");
     lines.push(item.pain, "");

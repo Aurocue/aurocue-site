@@ -5,8 +5,10 @@ export const GET: APIRoute = () => {
   const lines: string[] = [];
   lines.push("# Aurocue", "");
   lines.push(`> ${entity.oneLiner}音频不上传；应用源代码私有。`, "");
+  lines.push("## 愿景", "");
+  lines.push(entity.vision, "");
   lines.push("## 为谁而做", "");
-  lines.push("Aurocue 只服务两类人：要连续开播的主播，和要全天营业的门店。共同痛点是每天产生歌单、选歌繁琐又耗时。", "");
+  lines.push("Aurocue 面向任何想让音乐更省心的人，目前重点服务两类人：要连续开播的主播，和要全天营业的门店。共同痛点是每天产生歌单、选歌繁琐又耗时。", "");
   audiences.forEach((item) => {
     lines.push(`### ${item.label}：${item.title}`, "");
     lines.push(`- 痛点：${item.pain}`);

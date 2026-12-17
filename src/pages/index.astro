@@ -83,7 +83,7 @@ const asset = (path: string) => `${base}${path}`;
           <span class="kicker">WHO IT'S FOR</span>
           <h2>为每天都要放歌的人做的</h2>
         </div>
-        <p>每天都要产生歌单、要选歌，这件事繁琐又耗时。Aurocue 只服务两类人：要连续开播的主播，和要全天营业的门店。</p>
+        <p>每天都要产生歌单、要选歌，这件事繁琐又耗时。Aurocue 面向任何想让音乐更省心的人，目前重点服务两类人：要连续开播的主播，和要全天营业的门店。</p>
       </div>
 
       <div class="audience-grid">
@@ -124,6 +124,7 @@ const asset = (path: string) => `${base}${path}`;
 
       <div class="entity-panel">
         <div class="entity-copy">
+          <p class="entity-vision"><strong>愿景</strong>：{entity.vision}</p>
           {entity.definition.map((paragraph) => <p>{paragraph}</p>)}
           <ul class="entity-not">
             {entity.not.map((item) => <li>{item}</li>)}
