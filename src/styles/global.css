@@ -1498,6 +1498,36 @@ details a {
 
   .header-inner {
     min-height: 64px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-word {
+    font-size: 13.5px;
+    letter-spacing: 0.16em;
+  }
+
+  .brand-sub {
+    display: none;
+  }
+
+  .header-actions {
+    margin-left: auto;
+    gap: 8px;
+  }
+
+  .icon-link {
+    width: 34px;
+    height: 34px;
   }
 
   .hero {
@@ -1506,6 +1536,10 @@ details a {
 
   .hero h1 {
     font-size: clamp(38px, 11vw, 54px);
+  }
+
+  .hero h1 span {
+    font-size: clamp(26px, 6.8vw, 34px);
   }
 
   .hero-sub {
