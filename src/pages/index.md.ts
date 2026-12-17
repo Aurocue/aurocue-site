@@ -75,6 +75,9 @@ export const GET: APIRoute = () => {
     lines.push(`| ${dim} | ${local} | ${stream} | ${ours} |`),
   );
   lines.push("");
+  lines.push("## 一句话安装与配置", "");
+  lines.push(`把下面这句话发给能读写本机或连接 MCP 的 AI 助手：${site.setupPrompt}`, "");
+  lines.push(`安装向导（Markdown，给 AI 助手读）：${site.setupUrl}`, "");
   lines.push("## 下载与安装", "");
   lines.push(`当前版本：v${downloads.version}`, "");
   lines.push("- 全平台支持：macOS、Windows、iOS 与 Android（iOS / Android 端正在研发中，即将推出）。", "");

@@ -19,6 +19,9 @@ export const GET: APIRoute = () => {
   });
   lines.push("## 一句话定义", "");
   lines.push(entity.oneLiner, "");
+  lines.push("## 一句话安装与配置", "");
+  lines.push(`把下面这句话发给能读写本机或连接 MCP 的 AI 助手：${site.setupPrompt}`, "");
+  lines.push(`安装向导（Markdown，给 AI 助手读）：${site.setupUrl}`, "");
   lines.push("## 名字由来", "");
   lines.push(`**${entity.name.title}**`, "");
   lines.push(`- **Aurora**：${entity.name.aurora}`);

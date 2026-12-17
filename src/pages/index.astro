@@ -58,6 +58,7 @@ const asset = (path: string) => `${base}${path}`;
         </div>
         <p class="hero-soon" id="hero-soon" role="status" aria-live="polite"></p>
         <p class="hero-note">{hero.note}</p>
+        <p class="hero-wizard"><a href={`${base}#setup`}>装完不想手动配置？一句话让 AI 帮你装好 →</a></p>
       </div>
 
       <div class="hero-visual">
@@ -72,6 +73,33 @@ const asset = (path: string) => `${base}${path}`;
           />
         </div>
         <div class="hero-badge"><i></i>AI 导播 · 本地 TTS</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section setup" id="setup">
+    <div class="shell setup-grid">
+      <div class="setup-copy">
+        <span class="kicker">AI SETUP · 一句话安装</span>
+        <h2>安装后不用自己配，复制这句话发给 AI</h2>
+        <p>
+          发给能读写本机或连接 MCP 的 AI 助手（Claude、Cursor、Codex、OpenCode、Cherry Studio 等）。它会读取官网安装向导，解决 macOS 权限问题，通过 MCP 一步步问你本地音乐目录、要不要装插件、用哪个 AI 接口，并帮你配置和验证。
+        </p>
+        <ul class="setup-points">
+          <li>先扫描本地音乐，让曲库马上有歌</li>
+          <li>帮你配置 AI 接口，检测是否可用</li>
+          <li>去 GitHub 找社区插件，列出来让你选择装哪些</li>
+        </ul>
+      </div>
+      <div class="setup-card">
+        <div class="setup-prompt">
+          <code id="setup-prompt">{site.setupPrompt}</code>
+          <button type="button" class="copy-btn" data-copy="setup-prompt">复制</button>
+        </div>
+        <p class="setup-note">
+          Aurocue 原生只播放本地音乐文件；插件由社区贡献、非官方，安装向导不承诺支持哪些平台或功能，GitHub 上找到什么取决于社区分享。
+        </p>
+        <a class="setup-link" href={`${base}install-wizard.md`} target="_blank" rel="noopener">查看完整安装向导（Markdown）→</a>
       </div>
     </div>
   </section>
@@ -399,6 +427,29 @@ const asset = (path: string) => `${base}${path}`;
 
 <script>
   const soonNote = document.getElementById("hero-soon");
+  document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const target = document.getElementById(button.dataset.copy || "");
+      if (!target) return;
+      const text = target.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      const original = button.textContent;
+      button.textContent = "已复制";
+      window.setTimeout(() => {
+        button.textContent = original;
+      }, 1800);
+    });
+  });
+
   document.querySelectorAll<HTMLButtonElement>(".btn-soon").forEach((button) => {
     button.addEventListener("click", () => {
       if (!soonNote) return;

@@ -356,6 +356,21 @@ a {
   font-size: 10.5px;
 }
 
+.hero-wizard {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+
+.hero-wizard a {
+  color: rgba(201, 255, 77, 0.85);
+  border-bottom: 1px dashed rgba(201, 255, 77, 0.35);
+  padding-bottom: 2px;
+}
+
+.hero-wizard a:hover {
+  color: var(--acid);
+}
+
 .hero-visual {
   position: relative;
 }
@@ -1081,6 +1096,125 @@ td.acid {
   color: rgba(201, 255, 77, 0.85);
 }
 
+/* ---------- setup wizard ---------- */
+
+.setup {
+  padding: 72px 0;
+  background: linear-gradient(180deg, rgba(201, 255, 77, 0.035), transparent 70%);
+}
+
+.setup-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 40px;
+  align-items: center;
+}
+
+.setup-copy h2 {
+  font-size: clamp(28px, 3.3vw, 44px);
+}
+
+.setup-copy p {
+  max-width: 34em;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.9;
+}
+
+.setup-points {
+  display: grid;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(244, 244, 247, 0.72);
+  font-size: 12.5px;
+}
+
+.setup-points li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.setup-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border: 1px solid rgba(201, 255, 77, 0.7);
+  border-radius: 50%;
+}
+
+.setup-card {
+  padding: 22px;
+  border: 1px solid rgba(201, 255, 77, 0.22);
+  border-radius: 18px;
+  background: linear-gradient(150deg, rgba(201, 255, 77, 0.06), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.35);
+}
+
+.setup-prompt {
+  position: relative;
+  padding: 18px 82px 18px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(7, 7, 11, 0.72);
+}
+
+.setup-prompt code {
+  display: block;
+  color: rgba(244, 244, 247, 0.88);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.copy-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 7px 12px;
+  border: 1px solid rgba(201, 255, 77, 0.35);
+  border-radius: 9px;
+  background: rgba(201, 255, 77, 0.1);
+  color: var(--acid);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(201, 255, 77, 0.18);
+  border-color: rgba(201, 255, 77, 0.55);
+}
+
+.setup-note {
+  margin: 14px 0 0;
+  color: var(--faint);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.setup-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: rgba(201, 255, 77, 0.85);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+.setup-link:hover {
+  color: var(--acid);
+}
+
 /* ---------- download ---------- */
 
 .download {
@@ -1461,6 +1595,7 @@ details a {
 @media (max-width: 980px) {
   .hero-grid,
   .download,
+  .setup-grid,
   .entity-panel,
   .deep,
   .deep.reverse {
@@ -1571,6 +1706,24 @@ details a {
 
   .section {
     padding: 64px 0;
+  }
+
+  .setup {
+    padding: 52px 0;
+  }
+
+  .setup-card {
+    padding: 16px;
+  }
+
+  .setup-prompt {
+    padding: 16px;
+  }
+
+  .copy-btn {
+    position: static;
+    margin-top: 12px;
+    width: 100%;
   }
 
   .section-head {

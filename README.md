@@ -36,6 +36,14 @@ Aurocue 支持插件自由扩展：原生能力是本地音乐文件播放，不
 
 社区在 GitHub 上分享和交流插件：搜索播放器名称 **`aurocue`** 即可找到。
 
+## 安装之后：一句话让 AI 帮你配好
+
+把下面这句话发给能读写本机或连接 MCP 的 AI 助手（Claude、Cursor、Codex、OpenCode、Cherry Studio 等）：
+
+> 请阅读 https://aurocue.app/install-wizard.md ，按向导一步步帮我安装并配置 Aurocue：解决系统权限，配置本地音乐目录和 AI 接口，并去 GitHub 搜索社区插件让我选择安装。
+
+AI 会读取官网上的 [安装向导 Markdown](https://aurocue.app/install-wizard.md)，解决 macOS 权限问题，通过 MCP 询问你的本地音乐目录、AI 接口和要不要装插件，帮你配置并验证。插件由社区贡献、非官方，安装向导不承诺支持哪些平台或功能，GitHub 上找到什么取决于社区分享。
+
 ## 平台与安装
 
 - **macOS**：macOS 11+，Apple Silicon（arm64）；安装包未签名、未公证，首次打开提示「已损坏」时执行 `sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app`。
