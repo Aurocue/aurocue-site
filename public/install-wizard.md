@@ -107,14 +107,16 @@ Aurocue 0.3.0 用设置里的「下载目录」作为本地音乐库的扫描目
 
 如果用户要：
 
-1. 在 GitHub 搜索 `aurocue plugins`、`aurocue plugin`、`aurocue 电台源`、`aurocue lx 音源` 等关键词，也可查 `https://api.github.com/search/repositories?q=aurocue+plugin`；查看仓库 README、Releases 和插件文件。优先查看社区仓库 `https://github.com/aurocue-community/aurocue-plugins` 的 README 与 Releases（这是社区匿名维护的仓库，不是官方仓库，内容可能增删或失效）。
-2. 目前该社区仓库 Releases 里实际提供过三类 `.aurora-plugin`（是否还能找到、版本和可用性以仓库当时页面为准，不要承诺长期可用）：
-   - **音乐平台搜索/播放插件**：例如仓库里的 `audius-search.aurora-plugin`（Audius 社区搜索，第三方公开曲目元数据；搜索只返回元数据，播放由宿主校验域名并代理音频流）。
+1. **优先在应用内搜索**：让用户打开 Aurocue 的 **插件中心 → 搜索插件**（或 **电台** 页 → 搜索插件），应用会读取 `https://aurocue.app/plugins/catalog.json`（社区索引，条目与下载地址以当时目录为准），列出可安装的社区电台源、音乐平台搜索、云盘与歌单同步插件；点「安装」后在应用内核对来源、版本、权限与未验证第三方提示，再点「确认安装并启用」。**不要先打开 GitHub 网页让用户去网页上找/装插件**；安装动作留在应用内完成。
+2. 如果应用内目录暂时加载失败，或用户想找目录之外的插件，再退回 GitHub 搜索 `aurocue plugins`、`aurocue plugin`、`aurocue 电台源`、`aurocue lx 音源` 等关键词，查看社区仓库 `https://github.com/aurocue-community/aurocue-plugins` 的 README 与 Releases（社区匿名维护、非官方仓库，内容可能增删或失效）。
+3. 目前社区仓库/应用内目录实际出现过的插件类型（版本和可用性以页面为准，不要承诺长期可用）：
+   - **电台源**：`community.radio-browser`（Radio Browser 电台源）与 `community.radio-browser-zh`（Radio Browser 华语电台）；安装启用后才会联网请求 `all.api.radio-browser.info` 的公开目录，不含 Token / Cookie / 音频直链。
+   - **音乐平台搜索/播放插件**：例如 `audius-search.aurora-plugin`（Audius 社区搜索，第三方公开曲目元数据；搜索只返回元数据，播放由宿主校验域名并代理音频流）。
    - **云盘插件**：例如 `webdav-drive.aurora-plugin`（WebDAV 云盘；需要用户自己提供 WebDAV 地址、账号和密码/应用密码，当前只支持索引同步，宿主会拦截内网/回环地址）。
    - **歌单同步插件**：例如 `netease-playlist.aurora-plugin`（网易云歌单同步（社区）；通过打开扫码登录链接在浏览器用网易云音乐 App 登录，只同步歌单曲目元数据到本地歌单/待寻找，不读取音频地址、不下载音频）。
-   仓库里也可能有 `radio-browser.radiosource.json`、`radio-browser-zh.radiosource.json`（声明式电台源 JSON）和 `light-source.js`（LX 自定义源脚本）；查看 README 确认实际文件名、版本和说明。
-3. 把找到的插件列成清单给用户：名称、来源仓库、版本、用途、安装方式（`.aurora-plugin` / `*.radiosource.json` / 声明式电台源 JSON / LX 自定义源脚本）、需要的权限（网络白名单、密钥、KV、播放/下载、云盘或歌单同步能力）、需要的外部账号或服务器（如 WebDAV、网易云账号）以及非官方与失效风险。社区 `.aurora-plugin` 通常显示为「第三方未验证」并带公钥指纹，安装前让用户核对来源和权限。**不要写「官方支持某平台」**；找到什么就如实说什么，找不到就告诉用户目前没找到可用的。
-4. 让用户明确选要装哪些。用户没选的不装；安装前再次展示来源、版本、权限清单与未验证第三方提示。
+   仓库里也可能有 `light-source.js`（LX 自定义源脚本）；查看 README 确认实际文件名、版本和说明。
+4. 把要装的插件列成清单给用户：名称、来源、版本、用途、需要的权限（网络白名单、密钥、KV、播放/下载、云盘或歌单同步能力）、需要的外部账号或服务器（如 WebDAV、网易云账号）以及非官方与失效风险。社区插件会显示为「第三方未验证」并带公钥指纹，安装前让用户核对来源和权限。**不要写「官方支持某平台」**；找到什么就如实说什么，找不到就告诉用户目前没找到可用的。
+5. 让用户明确选要装哪些。用户没选的不装；安装前再次展示来源、版本、权限清单与未验证第三方提示。
 
 按插件类型安装：
 
