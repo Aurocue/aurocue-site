@@ -4,7 +4,7 @@ import { site, facts, features, faqs, downloads, entity, mcp, audiences } from "
 export const GET: APIRoute = () => {
   const lines: string[] = [];
   lines.push("# Aurocue", "");
-  lines.push(`> ${entity.oneLiner}音频不上传；应用源代码私有。`, "");
+  lines.push(`> ${entity.oneLiner}音频不上传；开源计划中。`, "");
   lines.push("## 愿景", "");
   lines.push(site.vision, "");
   lines.push("## 为谁而做", "");
@@ -33,7 +33,7 @@ export const GET: APIRoute = () => {
   lines.push(`- 官网：${site.url}`);
   lines.push(`- 下载：${site.url}#download`);
   lines.push("- GitHub：https://github.com/aurocue");
-  lines.push("- 许可：应用源码私有；官网仓库公开，仅含站点与发布产物。");
+  lines.push("- 开源计划中：应用源码正在整理，计划后续开放；官网仓库目前公开，仅含站点与发布产物。");
   lines.push("");
   lines.push("## AI 能力", "");
   features.forEach((item) => {

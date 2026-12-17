@@ -105,7 +105,7 @@ export const GET: APIRoute = () => {
   lines.push(`- [更新记录 Markdown](${site.url}updates.md)`);
   lines.push("");
   lines.push(
-    "> 应用源代码私有；公开仓库只包含官网、下载产物和说明文档。Aurocue 不托管音频，第三方音源、榜单、歌词和电台数据归各自权利人所有。",
+    "> 开源计划中：应用源代码计划后续开放；公开仓库目前包含官网、下载产物和说明文档。Aurocue 不托管音频，第三方音源、榜单、歌词和电台数据归各自权利人所有。",
     "",
   );
 
