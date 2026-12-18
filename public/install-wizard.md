@@ -17,14 +17,14 @@
 
 如果还没安装：
 
-- **macOS**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.0-macos-arm64.dmg`（macOS 11+，Apple Silicon）。打开 DMG，把 `Aurocue.app` 拖进「应用程序」，然后从「应用程序」打开。
+- **macOS**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.1-macos-arm64.dmg`（macOS 11+，Apple Silicon）。打开 DMG，把 `Aurocue.app` 拖进「应用程序」，然后从「应用程序」打开。
   - 若提示「已损坏，无法打开」：这是未签名安装包的隔离标记，不是文件损坏。运行：
     ```bash
     sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app
     ```
     然后重新打开 Aurocue；命令只需执行一次。
   - 若提示「无法验证开发者」：右键 Aurocue → 打开，或到「系统设置 → 隐私与安全性」点「仍要打开」。
-- **Windows**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.0-windows-x64-setup.exe`（Windows 10/11 64 位，Beta）。运行安装包；SmartScreen 提示时选择「更多信息 → 仍要运行」。缺少 WebView2 时安装程序会联网安装运行时。
+- **Windows**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.1-windows-x64-setup.exe`（Windows 10/11 64 位，Beta）。运行安装包；SmartScreen 提示时选择「更多信息 → 仍要运行」。缺少 WebView2 时安装程序会联网安装运行时。
   - DSF / APE / WavPack / CUE 分轨需要 FFmpeg：macOS 可 `brew install ffmpeg`，Windows 可 `winget install Gyan.FFmpeg` 或把 `ffmpeg.exe` 放到 `Aurocue.exe` 同目录；MP3/FLAC/AAC/WAV 等常见格式不需要。
 - iOS 与 Android 端正在研发中，暂未提供公开下载。
 
@@ -78,7 +78,7 @@ Windows 一般不需要额外目录权限；若音乐放在受保护的目录，
 
 先问用户：「你的本地音乐文件夹在哪个路径？例如 `~/Music` 或外置硬盘里的文件夹。」
 
-Aurocue 0.4.0 用设置里的「下载目录」作为本地音乐库的扫描目录。把 `downloadDir` 设为用户指定的文件夹并立即扫描：
+Aurocue 0.4.1 用设置里的「下载目录」作为本地音乐库的扫描目录。把 `downloadDir` 设为用户指定的文件夹并立即扫描：
 
 ```js
 (async () => {
@@ -116,7 +116,7 @@ Aurocue 0.4.0 用设置里的「下载目录」作为本地音乐库的扫描目
    - 榜单：`aurocue 榜单`、`aurocue charts`
    - 音源格式：`aurocue lx 音源`、`aurocue source-converter`
    - 电台源：`aurocue 电台源`、`aurocue radio`
-   - 云盘：`aurocue 云盘`、`aurocue webdav`
+   - 云盘：`aurocue 云盘`、`aurocue webdav`、`aurocue 百度网盘`
    - 歌单同步：`aurocue 歌单同步`、`aurocue 网易云歌单`
    社区仓库：`https://github.com/aurocue-community/aurocue-plugins`（README 与 Releases 里列出插件包下载 URL；社区匿名维护、非官方，内容可能增删或失效）。
 2. **可以安装的插件类型**（版本与可用性以仓库 README / Releases 为准，不要承诺长期可用）：
@@ -126,8 +126,8 @@ Aurocue 0.4.0 用设置里的「下载目录」作为本地音乐库的扫描目
    - **音源格式（`source-converter`）**：`lx-source`（LX 音源插件，`sourceFormats: ["lx"]`）——**必须先安装并启用它，才能在「音源」页导入和启用 LX 格式音源（`/** @name ... */` JS 脚本）**。用户也可以自己写 `source-converter` 插件把自定义格式转换为原生 JSON 音源。
    - **原生声明式 JSON 音源（不需要插件）**：完全兼容 Aurocue 原生格式的音源文件可直接在「音源」页导入：`schemaVersion: 1`、`kind: "aurora-source"`，声明 `musicUrlSources`、`network` 域名白名单、`request` 请求模板和 `response.url` JSONPath。
    - **电台源（`radio-source` 声明式 JSON）**：例：`community.radio-browser`、`community.radio-browser-zh`。通过「导入配置」粘贴 `schemaVersion: 1` 的电台源 JSON，校验后自动启用；不含 Token/Cookie/音频直链。
-   - **云盘（`cloud-drive`）**：例：`webdav-drive`（WebDAV 云盘，需要用户自己的 WebDAV 地址、账号和密码/应用密码；当前仅支持索引同步，宿主会拦截内网/回环地址）。
-   - **歌单同步（`playlist-sync`）**：例：`netease-playlist`（网易云歌单同步；在插件自己的登录窗口登录后，只同步歌单曲目元数据到本地歌单/待寻找，不读取音频地址、不下载音频）。
+   - **云盘（`cloud-drive`）**：例：`webdav-drive`（WebDAV 云盘，需要用户自己的 WebDAV 地址、账号和密码/应用密码；当前仅支持索引同步，宿主会拦截内网/回环地址）、`baidu-drive`（百度网盘音乐，应用内浏览器窗口由用户自己登录百度网盘，无需申请 API 应用；会话 Cookie 由宿主按网站权限管理，登录后同步自己账号网盘目录音频）。
+   - **歌单同步（`playlist-sync`）**：例：`netease-playlist`（网易云歌单同步；在应用内浏览器窗口登录后，只同步歌单曲目元数据到本地歌单/待寻找，不读取音频地址、不下载音频）。
    - **自定义 LX 音源脚本**：属于 LX 格式，必须先安装 `lx-source` 插件后，再在「音源」页通过 URL / 粘贴文本 / 本地文件导入。
 3. **插件安装方式（没有应用内目录搜索）**：
    - **URL 安装 `.aurora-plugin`**：在 GitHub Release / README 复制插件包直链（必须是 https），打开 Aurocue「插件中心 → 安装插件」，把 URL 填进输入框点「从 URL 读取」，核对名称、版本、签名/公钥指纹与权限清单后确认安装，再在插件列表启用。也可以用 MCP：先 `plugin_fetch_package({ url })` 取回包，再 `plugin_inspect_package` 展示结果，用户确认后用一次性 `confirmationToken` 调 `plugin_install_package`，最后 `plugin_set_enabled`。
@@ -189,5 +189,5 @@ Aurocue 0.4.0 用设置里的「下载目录」作为本地音乐库的扫描目
 - **插件装不上**：URL 安装只接受 https 公网地址；`.aurora-plugin` 需要有效签名与正确的包结构；声明式电台源 JSON 需要 `schemaVersion: 1`；LX 脚本需要先安装 `lx-source` 插件且脚本以 `/**` 或 `/*!` 开头；原生 JSON 音源需要 `kind: "aurora-source"` 与合法 `network` / `response.url`。把具体错误原文告诉用户；不确定的插件不要强行启用。
 - **社区插件找不到**：GitHub 搜索 `aurocue plugins` / `aurocue plugin` 或按类型关键词（`aurocue 音乐搜索`、`aurocue lx 音源`、`aurocue 电台源`、`aurocue 云盘`、`aurocue 歌单同步`）搜索，查看 `aurocue-community/aurocue-plugins` 的 README 与 Releases；应用内没有插件目录搜索。仓库内容可能变化，安装向导不承诺某个平台一定有插件或长期可用。
 - **WebDAV 云盘连不上**：确认地址是 WebDAV 根路径且公网可访问（当前宿主代理会拦截局域网/回环地址），账号密码/应用密码正确；同步只写元数据索引，播放首次会缓存到本地。
-- **网易云歌单同步登录**：点「打开登录窗口」后，应用内会弹出网易云登录窗口；在窗口里完成登录（扫码或账号密码），然后回到对话框点「刷新状态」；宿主会把该窗口里该插件白名单域名的登录 Cookie 交给插件保存到本机加密存储（应用数据目录，权限 0600，不触发系统钥匙串授权），不返回界面、不写日志。
+- **网易云歌单同步登录**：点「打开登录窗口」后，应用内会弹出网易云浏览器窗口；在窗口里完成登录（扫码或账号密码），然后回到对话框点「刷新状态」；登录窗口、Cookie 与会话请求统一由宿主按插件权限 `permissions.browser` 网站白名单管理，会话 Cookie 加密保存在本机应用数据目录（权限 0600，不触发系统钥匙串授权），插件不接触 Cookie，不返回界面、不写日志。
 

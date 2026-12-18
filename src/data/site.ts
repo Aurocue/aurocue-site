@@ -10,7 +10,7 @@ export const site = {
   vision: "让任何人、在任何场景，说一句想听什么，就能听到合适的音乐。",
   setupPrompt: "请按 https://aurocue.app/install-wizard.md 里的安装流程执行。",
   setupUrl: "https://aurocue.app/install-wizard.md",
-  version: "0.4.0",
+  version: "0.4.1",
 };
 
 /**
@@ -24,7 +24,7 @@ export const entity = {
     "Aurocue 是全平台 AI 音乐播放器，覆盖 macOS、Windows、iOS 与 Android（iOS / Android 端正在研发中，即将推出），面向任何想让音乐更省心的人：不管是开播几小时、营业一整天，还是自己听歌、聚会或健身，它解决的都是每天产生歌单、选歌繁琐又耗时的问题——说一句场景、心情或节目方向，AI 会选歌、排好节目、写好串词并开播。目前重点服务主播和门店这两类需要长时间连续放歌的人。",
     "除 AI 电台外，它还能通过「问 AI」点歌、切歌、增删和重排队列，用 AI 歌单按场景生成清单、用 AI 整理补全缺失标签；AI 依据本地曲库工作，音频不上传，模型可以只跑在本机。",
     "插件化是另一条主线：播放器核心保持本地、离线可用，在线搜索、歌词、榜单、播放解析、云盘、电台源、歌单同步与音源格式转换都由插件提供；插件中心支持 URL 安装或本地导入 `.aurora-plugin`，带权限清单、签名校验和 WASM 沙箱，也可以导入声明式电台源与自定义 LX 音源脚本，按需组合自己的能力。",
-    "它不是在线流媒体，也不托管音频；当前版本 0.4.0，可直接下载体验。开源计划中，应用源代码计划后续开放；公开仓库目前包含官网、下载产物和说明文档。",
+    "它不是在线流媒体，也不托管音频；当前版本 0.4.1，可直接下载体验。开源计划中，应用源代码计划后续开放；公开仓库目前包含官网、下载产物和说明文档。",
   ],
   name: {
     title: "Aurocue = Aurora + Cue",
@@ -46,7 +46,7 @@ export const hero = {
   subhead:
     "AI 智能：说一句场景或心情，AI 选歌、排节目、写串词，播完自动续批；插件化可高度定制：核心离线可用，在线搜索、歌词、榜单、电台源、云盘与播放解析都通过插件按需启用；兼容其他数据源：本地文件、LX 自定义音源、原生声明式 JSON 音源和社区插件都能接入。支持 macOS、Windows、iOS 与 Android（移动端研发中），也能通过 MCP 交给 Claude、Cursor、Codex 等接管播放。",
   nameNote: "Aurocue = Aurora（极光）+ Cue（提示）",
-  note: "v0.4.0 · macOS / Windows / iOS / Android（移动端研发中） · 本地优先 · 插件化 · 支持 MCP",
+  note: "v0.4.1 · macOS / Windows / iOS / Android（移动端研发中） · 本地优先 · 插件化 · 支持 MCP",
 };
 
 export const pillars = [
@@ -288,7 +288,7 @@ export const sources = [
   ["原生声明式 JSON 音源", "无需插件，直接在「音源」页导入 `schemaVersion: 1`、`kind: \"aurora-source\"` 的音源配置", "声明 `network` 域名白名单、请求模板和 `response.url` JSONPath；需自行导入并启用，遵守来源条款"],
   ["LX 自定义音源脚本", "先安装并启用 `lx-source` 插件，再导入 LX 格式 JS 音源脚本解析播放地址", "脚本在本地沙箱运行，网络请求经宿主代理与域名白名单；不内置脚本、Token 或凭据"],
   ["插件扩展", "自己写插件，把其他途径的音乐、元数据、搜索、歌词、榜单或播放解析聚合进来", "可以用 AI 帮你写；能否接入某个平台取决于你自己研究学习后写的插件，Aurocue 不内置第三方平台接口、Token 或凭据"],
-  ["社区插件", "在 GitHub 搜索 aurocue，或查看社区仓库 aurocue-community/aurocue-plugins；插件中心支持 URL 安装或本地导入 .aurora-plugin，校验签名与权限后启用，可停用/卸载/回滚", "社区插件包括酷我/网易云/Audius 搜索、LRCLIB 歌词、Apple Music/ListenBrainz 榜单、LX 音源插件、Radio Browser 电台源、WebDAV 云盘、网易云歌单同步等；均为第三方未验证，能力与安全性由插件作者负责，不承诺长期可用"],
+  ["社区插件", "在 GitHub 搜索 aurocue，或查看社区仓库 aurocue-community/aurocue-plugins；插件中心支持 URL 安装或本地导入 .aurora-plugin，校验签名与权限后启用，可停用/卸载/回滚", "社区插件包括酷我/网易云/Audius 搜索、LRCLIB 歌词、Apple Music/ListenBrainz 榜单、LX 音源插件、Radio Browser 电台源、WebDAV 云盘、百度网盘音乐（应用内浏览器窗口，宿主管理会话 Cookie）、网易云歌单同步等；均为第三方未验证，能力与安全性由插件作者负责，不承诺长期可用"],
   ["歌词、榜单与配置", "在线歌词与榜单由插件提供；设置与插件配置支持导出备份、导入前校验、失败回滚", "核心不内置在线歌词或榜单源；未安装对应插件时显示引导空态；版权归来源"],
 ];
 
@@ -305,18 +305,18 @@ export const comparison = [
 ];
 
 export const downloads = {
-  version: "0.4.0",
+  version: "0.4.1",
   macosLabel: "下载 macOS 版",
   windowsLabel: "下载 Windows Beta",
   macosUrl:
-    "https://github.com/aurocue/aurocue-site/releases/download/v0.4.0/Aurocue-0.4.0-macos-arm64.dmg",
+    "https://github.com/aurocue/aurocue-site/releases/download/v0.4.1/Aurocue-0.4.1-macos-arm64.dmg",
   windowsUrl:
-    "https://github.com/aurocue/aurocue-site/releases/download/v0.4.0/Aurocue-0.4.0-windows-x64-setup.exe",
+    "https://github.com/aurocue/aurocue-site/releases/download/v0.4.1/Aurocue-0.4.1-windows-x64-setup.exe",
   allUrl: "https://github.com/aurocue/aurocue-site/releases",
   checksumUrl:
-    "https://github.com/aurocue/aurocue-site/releases/download/v0.4.0/SHA256SUMS.txt",
-  macosFile: "Aurocue-0.4.0-macos-arm64.dmg",
-  windowsFile: "Aurocue-0.4.0-windows-x64-setup.exe",
+    "https://github.com/aurocue/aurocue-site/releases/download/v0.4.1/SHA256SUMS.txt",
+  macosFile: "Aurocue-0.4.1-macos-arm64.dmg",
+  windowsFile: "Aurocue-0.4.1-windows-x64-setup.exe",
   macosRequirements: "macOS 11+，Apple Silicon（arm64）；未签名、未公证",
   windowsRequirements: "Windows 10/11 64 位；Beta；未签名，SmartScreen 可能提示未知发布者",
   macosSteps: [
@@ -340,6 +340,22 @@ export const updates: Array<{
   image: string;
   href: string;
 }> = [
+  {
+    version: "0.4.1",
+    date: "2026-12-18",
+    title: "插件浏览器权限统一与宿主会话 Cookie（百度网盘社区插件）",
+    summary: "插件新增统一的 permissions.browser 网站白名单：登录窗口、Cookie 会话与浏览网页是同一个能力，由宿主管理；配套发布百度网盘 baidu-drive v1.1.0 与网易云歌单同步 v1.1.0（第三方未验证）。",
+    highlights: [
+      "插件权限模型：manifest 用 capabilities 声明功能类型、permissions.browser 声明允许访问的网站（禁止裸 *）；安装与更新时展示权限清单，扩大网站范围需用户明确确认",
+      "登录窗口、Cookie 与会话请求统一由宿主管理：应用内浏览器窗口保存会话，http.request、播放解析与下载自动按网站白名单附加 Cookie；插件不接触 Cookie，不能自己设置 Cookie 头，也不再保存 session_cookie 或使用 import_cookie 专用通道",
+      "新增通用 browser.open Host API；云盘与歌单同步的 open_auth 登录地址统一按 permissions.browser 校验，OAuth/设备码授权（auth.*）也共用这项网站权限",
+      "配套社区插件 Release v1.5.0：baidu-drive v1.1.0（百度网盘音乐，应用内浏览器窗口登录，无需 AppKey / Secret）与 netease-playlist v1.1.0（网易云歌单同步）",
+      "云盘扫描支持分片游标（cursor / done / throttleMs）按节流提示继续，避免长目录扫描超时与触发限流；社区插件仍需 Aurocue 0.4.1+",
+      "安全边界不变：插件受网络白名单、权限清单、签名校验与 WASM 沙箱限制；会话 Cookie 加密保存在本机宿主存储，不写日志、不返回前端、不绕过会员限速或 DRM",
+    ],
+    image: "aurocue-ai-radio.webp",
+    href: "#download",
+  },
   {
     version: "0.4.0",
     date: "2026-12-18",
@@ -456,7 +472,7 @@ export const faqs = [
   },
   {
     q: "能接入其他音乐平台吗？",
-    a: "能，通过多种数据源兼容方式按需接入，不是原生内置：① 原生声明式 JSON 音源（aurora-source）可直接导入，无需插件；② LX 格式音源脚本需先安装 lx-source 插件再导入；③ 社区插件支持酷我/网易云/Audius 搜索、LRCLIB 歌词、Apple Music/ListenBrainz 榜单、Radio Browser 电台源、WebDAV 云盘、网易云歌单同步等，也可自己写或让 AI 写插件。社区仓库 https://github.com/aurocue-community/aurocue-plugins 提供下载；插件都是第三方非官方，可能改版或失效，安装前请核对来源、权限、版本和公钥指纹。Aurocue 不内置第三方平台接口、Token 或凭据，也不托管音频；使用插件时请遵守来源条款和当地版权法规。",
+    a: "能，通过多种数据源兼容方式按需接入，不是原生内置：① 原生声明式 JSON 音源（aurora-source）可直接导入，无需插件；② LX 格式音源脚本需先安装 lx-source 插件再导入；③ 社区插件支持酷我/网易云/Audius 搜索、LRCLIB 歌词、Apple Music/ListenBrainz 榜单、Radio Browser 电台源、WebDAV 云盘、百度网盘音乐（应用内登录窗口，无需申请 API 应用）、网易云歌单同步等，也可自己写或让 AI 写插件。社区仓库 https://github.com/aurocue-community/aurocue-plugins 提供下载；插件都是第三方非官方，可能改版或失效，安装前请核对来源、权限、版本和公钥指纹。Aurocue 不内置第三方平台接口、Token 或凭据，也不托管音频；使用插件时请遵守来源条款和当地版权法规。",
   },
   {
     q: "能下载音乐吗？",
@@ -499,7 +515,7 @@ export const facts = [
   "官网首页提供一句话安装提示：复制给能读写本机或连接 MCP 的 AI 助手，它会读取 https://aurocue.app/install-wizard.md，按向导解决系统权限，通过 MCP 询问并配置本地音乐目录、AI 接口和社区插件。",
   "社区插件由社区贡献、非官方，安装向导不承诺任何平台或功能；在 GitHub 搜索 aurocue plugins 或按类型关键词（aurocue 音乐搜索、aurocue 歌词、aurocue 榜单、aurocue lx 音源、aurocue 电台源、aurocue 云盘、aurocue 歌单同步）查找，或查看 aurocue-community/aurocue-plugins 的 README/Releases，能找到酷我/网易云/Audius 音乐搜索、lrclib 歌词、apple-charts / listenbrainz-charts 榜单、lx-source 音源插件、Radio Browser 电台源、WebDAV 云盘、网易云歌单同步等 .aurora-plugin（第三方未验证，可用性不保证）。",
   "原生能力是本地音乐文件播放：支持 FLAC、MP3、M4A、AAC、WAV、AIFF，不涉及第三方版权内容；其他途径的音乐可通过自己研究学习编写（可借助 AI）的插件按需聚合，社区插件可在 GitHub 搜索 aurocue 找到。",
-  "LX 格式音源需先安装 lx-source 插件后才能在音源页导入，脚本在本地沙箱运行、网络请求经宿主代理与域名白名单；原生声明式 JSON 音源无需插件。插件中心支持 URL 安装或本地导入 .aurora-plugin，校验签名与哈希后在 WASM 沙箱运行；设置与插件配置支持导出备份、导入前校验和失败回滚。",
+  "LX 格式音源需先安装 lx-source 插件后才能在音源页导入，脚本在本地沙箱运行、网络请求经宿主代理与域名白名单；原生声明式 JSON 音源无需插件。插件中心支持 URL 安装或本地导入 .aurora-plugin，校验签名与哈希后在 WASM 沙箱运行；插件用 permissions.browser 声明允许访问的网站，登录窗口、Cookie 与会话请求由宿主浏览器会话统一管理并加密保存在本机（插件不接触 Cookie），如 webdav-drive、baidu-drive、netease-playlist；设置与插件配置支持导出备份、导入前校验和失败回滚。",
   "AI 电台能按一句话场景生成台名、开场白、串词和曲目，默认用本机 Kokoro TTS 播报，并自动续批。",
   "问 AI 只回答音乐相关问题，能读取曲库、解释歌词、找相似歌，并直接控制播放、增删移动和重排队列。",
   "AI 整理使用本机 Unsloth / Qwen4 补全歌手、专辑、曲风、年代和介绍；低置信度保留原值，本地文件默认写回标签并重命名，流媒体保留为建议。",
