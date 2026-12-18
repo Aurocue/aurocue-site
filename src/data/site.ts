@@ -10,7 +10,6 @@ export const site = {
   vision: "让任何人、在任何场景，说一句想听什么，就能听到合适的音乐。",
   setupPrompt: "请按 https://aurocue.app/install-wizard.md 里的安装流程执行。",
   setupUrl: "https://aurocue.app/install-wizard.md",
-  sourceGuideUrl: "https://aurocue.app/source-install-guide.md",
   version: "0.4.1",
 };
 

@@ -86,7 +86,6 @@ export const GET: APIRoute = () => {
   lines.push("## 一句话安装与配置", "");
   lines.push(`把下面这句话发给能读写本机或连接 MCP 的 AI 助手：${site.setupPrompt}`, "");
   lines.push(`安装向导（Markdown，给 AI 助手读）：${site.setupUrl}`, "");
-  lines.push(`音源与插件查找安装指南（Markdown，给 AI 助手读）：${site.sourceGuideUrl}`, "");
   lines.push("## 下载与安装", "");
   lines.push(`当前版本：v${downloads.version}`, "");
   lines.push("- 全平台支持：macOS、Windows、iOS 与 Android（iOS / Android 端正在研发中，即将推出）。", "");
@@ -115,7 +114,6 @@ export const GET: APIRoute = () => {
   lines.push(`- [llms.txt](${site.url}llms.txt)`);
   lines.push(`- [首页 Markdown](${site.url}index.md)`);
   lines.push(`- [更新记录 Markdown](${site.url}updates.md)`);
-  lines.push(`- [音源与插件查找安装指南](${site.sourceGuideUrl})`);
   lines.push("");
   lines.push(
     "> 开源计划中：应用源代码计划后续开放；公开仓库目前包含官网、下载产物和说明文档。Aurocue 不托管音频，第三方音源、榜单、歌词和电台数据归各自权利人所有。",
