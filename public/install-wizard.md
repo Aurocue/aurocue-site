@@ -111,13 +111,13 @@ Aurocue 0.4.1 用设置里的「下载目录」作为本地音乐库的扫描目
 如果用户要：
 
 1. **去哪里找插件 / 搜索关键词**：在 GitHub 搜索 `aurocue plugins`、`aurocue plugin`，或按类型搜索：
-   - 音乐搜索：`aurocue 音乐搜索`、`aurocue 酷我`、`aurocue 网易云`、`aurocue audius`
-   - 歌词：`aurocue 歌词`、`aurocue lrclib`
+   - 音乐搜索：`aurocue 音乐搜索`、`aurocue <平台名>`
+   - 歌词：`aurocue 歌词`、`aurocue <歌词库名>`
    - 榜单：`aurocue 榜单`、`aurocue charts`
    - 音源格式：`aurocue lx 音源`、`aurocue source-converter`
    - 电台源：`aurocue 电台源`、`aurocue radio`
-   - 云盘：`aurocue 云盘`、`aurocue webdav`、`aurocue 百度网盘`
-   - 歌单同步：`aurocue 歌单同步`、`aurocue 网易云歌单`
+   - 云盘：`aurocue 云盘`、`aurocue webdav`、`aurocue <云盘服务名>`
+   - 歌单同步：`aurocue 歌单同步`、`aurocue <平台名>歌单`
    社区仓库：`https://github.com/aurocue-community/aurocue-plugins`（README 与 Releases 里列出插件包下载 URL；社区匿名维护、非官方，内容可能增删或失效）。
 2. **可以安装的插件类型**（版本与可用性以仓库 README / Releases 为准，不要承诺长期可用）：
    - **音乐搜索（`metadata-provider`）**：只检索曲目元数据，不返回音频地址。例：`kuwo-search`（酷我音乐）、`netease-search`（网易云音乐）、`audius-search`（Audius 社区搜索）。安装启用后搜索页来源筛选会出现对应来源；酷我/网易云搜索结果的播放需配合已启用的音源脚本/插件（`playbackSource` 分别为 `kw` / `wy`）。
