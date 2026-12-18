@@ -17,14 +17,14 @@
 
 如果还没安装：
 
-- **macOS**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.1-macos-arm64.dmg`（macOS 11+，Apple Silicon）。打开 DMG，把 `Aurocue.app` 拖进「应用程序」，然后从「应用程序」打开。
+- **macOS**：打开 https://github.com/aurocue/aurocue-site/releases，下载最新版本中适用于 macOS 的 `.dmg` 安装包（macOS 11+，Apple Silicon，文件名形如 `Aurocue-<版本>-macos-arm64.dmg`）。打开 DMG，把 `Aurocue.app` 拖进「应用程序」，然后从「应用程序」打开。
   - 若提示「已损坏，无法打开」：这是未签名安装包的隔离标记，不是文件损坏。运行：
     ```bash
     sudo xattr -rd com.apple.quarantine /Applications/Aurocue.app
     ```
     然后重新打开 Aurocue；命令只需执行一次。
   - 若提示「无法验证开发者」：右键 Aurocue → 打开，或到「系统设置 → 隐私与安全性」点「仍要打开」。
-- **Windows**：从 https://github.com/aurocue/aurocue-site/releases 下载 `Aurocue-0.4.1-windows-x64-setup.exe`（Windows 10/11 64 位，Beta）。运行安装包；SmartScreen 提示时选择「更多信息 → 仍要运行」。缺少 WebView2 时安装程序会联网安装运行时。
+- **Windows**：打开同一个 Releases 页面，下载最新版本中适用于 Windows 的 `.exe` 安装包（Windows 10/11 64 位，Beta，文件名形如 `Aurocue-<版本>-windows-x64-setup.exe`）。运行安装包；SmartScreen 提示时选择「更多信息 → 仍要运行」。缺少 WebView2 时安装程序会联网安装运行时。
   - DSF / APE / WavPack / CUE 分轨需要 FFmpeg：macOS 可 `brew install ffmpeg`，Windows 可 `winget install Gyan.FFmpeg` 或把 `ffmpeg.exe` 放到 `Aurocue.exe` 同目录；MP3/FLAC/AAC/WAV 等常见格式不需要。
 - iOS 与 Android 端正在研发中，暂未提供公开下载。
 
@@ -39,11 +39,12 @@
 
 Windows 一般不需要额外目录权限；若音乐放在受保护的目录，先确认当前用户能读取该目录。
 
-## 3. 开启 MCP，让 AI 能自动配置和验证
+## 3. 询问是否开启 MCP 并自动配置
 
-请用户在 Aurocue 里打开：**设置 → MCP 控制**，开启 MCP。默认监听 `http://127.0.0.1:18937/mcp`（只在本机，端口可以改；token 可选）。
+先询问用户：「要不要开启并接入 MCP？默认推荐开启，开启后我可以自动帮你配置并验证本地音乐目录、插件和 AI 接口；如果当前客户端不支持 MCP，也可以按下面的界面步骤手动配置。」
 
-如果当前 AI 客户端支持 MCP，但还没接入 Aurocue，帮用户把下面配置加到客户端里（以客户端实际格式为准），然后请用户重启客户端或重新发送官网首页的那句话：
+- **用户同意开启**：请用户在 Aurocue 里打开 **设置 → MCP 控制**，开启 MCP（默认监听 `http://127.0.0.1:18937/mcp`，只在本机，端口可以改；token 可选）。
+  - 如果当前 AI 客户端支持 MCP 但还没接入 Aurocue：自动帮用户把下面配置加到客户端里（以客户端实际格式为准），然后请用户重启客户端或重新发送官网首页的那句话：
 
 ```json
 {
@@ -70,7 +71,9 @@ Windows 一般不需要额外目录权限；若音乐放在受保护的目录，
 }
 ```
 
-连接成功后，可以先用 `aurora_get_settings` 或 `aurora_player_state` 确认能读到播放器。如果还没连上，就先由你引导用户在界面里手动完成下面的步骤。
+  - 连接成功后，先用 `aurora_get_settings` 或 `aurora_player_state` 确认能读到播放器，再继续下面的自动配置与验证。
+  - 如果当前 AI 客户端不支持 MCP：只提示用户「在支持 MCP 的客户端里接入 Aurocue 后，可以用 AI 控制和配置音乐」，不要假装已经接入或执行 MCP 自动配置；后续步骤改为引导用户在界面手动完成。
+- **用户不想开启**：跳过本节的接入配置，后续步骤改为引导用户在界面手动完成。
 
 > 下面的自动配置动作都通过 `aurora_ui_exec` 在 Aurocue 的 WebView 里调用本机 Tauri 命令完成；`invoke` 指 `window.__TAURI_INTERNALS__.invoke`。每次修改设置或安装插件前，先把要改的内容告诉用户并确认。
 
@@ -78,7 +81,7 @@ Windows 一般不需要额外目录权限；若音乐放在受保护的目录，
 
 先问用户：「你的本地音乐文件夹在哪个路径？例如 `~/Music` 或外置硬盘里的文件夹。」
 
-Aurocue 0.4.1 用设置里的「下载目录」作为本地音乐库的扫描目录。把 `downloadDir` 设为用户指定的文件夹并立即扫描：
+Aurocue 用设置里的「下载目录」作为本地音乐库的扫描目录。把 `downloadDir` 设为用户指定的文件夹并立即扫描：
 
 ```js
 (async () => {
