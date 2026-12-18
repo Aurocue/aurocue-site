@@ -22,6 +22,7 @@ export const GET: APIRoute = () => {
   lines.push("## 一句话安装与配置", "");
   lines.push(`把下面这句话发给能读写本机或连接 MCP 的 AI 助手：${site.setupPrompt}`, "");
   lines.push(`安装向导（Markdown，给 AI 助手读）：${site.setupUrl}`, "");
+  lines.push(`音源与插件查找安装指南（Markdown，给 AI 助手读）：${site.sourceGuideUrl}`, "");
   lines.push("## 名字由来", "");
   lines.push(`**${entity.name.title}**`, "");
   lines.push(`- **Aurora**：${entity.name.aurora}`);
@@ -74,6 +75,7 @@ export const GET: APIRoute = () => {
   lines.push("## 页面索引", "");
   lines.push(`- [首页 Markdown](${site.url}index.md)：完整产品介绍`);
   lines.push(`- [更新记录 Markdown](${site.url}updates.md)：版本与截图说明`);
+  lines.push(`- [音源与插件查找安装指南](${site.sourceGuideUrl})：先社区再搜索的查找方法与检查清单`);
   lines.push("- [GitHub 组织](https://github.com/aurocue)");
   lines.push("- [Release 下载](https://github.com/aurocue/aurocue-site/releases)");
   lines.push("");

@@ -21,7 +21,7 @@
    ```
 
    然后重新打开。当前安装包未签名、未公证，这是下载隔离标记，不是文件损坏。
-4. 首次打开后，在设置「下载与目录」把「下载目录」设为你的音乐文件夹并保存，再到音乐库点「扫描本地」；也可以直接用上面的 AI 安装向导完成。需要扩展能力时，在插件中心通过 URL 或本地 `.aurora-plugin` 导入插件并启用；应用内没有插件目录搜索，可在 GitHub 搜索 `aurocue plugins` 或按类型关键词（`aurocue 音乐搜索`、`aurocue 歌词`、`aurocue 榜单`、`aurocue lx 音源`、`aurocue 电台源`、`aurocue 云盘`、`aurocue 歌单同步`）查找，或查看 `aurocue-community/aurocue-plugins` 的 README/Releases。
+4. 首次打开后，在设置「下载与目录」把「下载目录」设为你的音乐文件夹并保存，再到音乐库点「扫描本地」；也可以直接用上面的 AI 安装向导完成。需要扩展能力时，在插件中心通过 URL 或本地 `.aurora-plugin` 导入插件并启用；应用内没有插件目录搜索，可在 GitHub 搜索 `aurocue plugins` 或按类型关键词（`aurocue 音乐搜索`、`aurocue 歌词`、`aurocue 榜单`、`aurocue lx 音源`、`aurocue 电台源`、`aurocue 云盘`、`aurocue 歌单同步`）查找，或查看 `aurocue-community/aurocue-plugins` 的 README/Releases。完整的查找顺序、关键词示例与检查清单见 [音源与插件查找安装指南](https://aurocue.app/source-install-guide.md)（先社区、再搜索、后验证）。
 
 播放 DSF、APE、WavPack 或 CUE 分轨需要本机 FFmpeg（`brew install ffmpeg`）；MP3、FLAC、AAC、WAV 等常见格式不需要。
 
